@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мероприятия для бизнеса</title>
+<meta name="claude:search" content="Демо-сайт B2B-мероприятий на казахском, русском и английском в жёлто-кремовой палитре: плавающая шапка, большой первый экран с визуалом за стеклянными блоками, каталог конференций, вебинаров, митапов и бизнес-завтраков с фильтрами и счётчиком мест, календарь мероприятий по месяцам и неделям, шаги регистрации в виде папок. Гость открывает страницу ивента, заполняет форму, подтверждает телефон кодом из SMS и получает QR-билет.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FFFBF0,#121212);--card:light-dark(#FFFFFF,#1C1C1E);--ink:light-dark(#1F1F1F,#F2F2F2);--mute:light-dark(#4A4843,#C2C2C2);--line:light-dark(#F0E8D2,#2E2E30);--y:#FFD43B;--yd:#1F1F1F;--cream:light-dark(#FFF4C9,#2B2716);--soft:light-dark(#F7F1E1,#26262A);--dark:#1F1F1F;--ok:light-dark(#1F7A4D,#5BD394);--err:light-dark(#B3261E,#FF8A80);--sh:0 24px 48px -28px light-dark(rgba(140,100,0,.38),rgba(0,0,0,.75));--sh2:0 2px 6px light-dark(rgba(60,40,0,.05),rgba(0,0,0,.3))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Arial,Helvetica,sans-serif;overflow-x:clip}
+.fx{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(640px 440px at 88% 6%,light-dark(rgba(255,212,59,.32),rgba(255,212,59,.08)),transparent 70%),radial-gradient(560px 420px at 4% 52%,light-dark(rgba(255,226,140,.32),rgba(255,212,59,.05)),transparent 70%),radial-gradient(light-dark(rgba(31,31,31,.07),rgba(255,255,255,.05)) 1px,transparent 1.4px) 0 0/24px 24px}
+h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.02em}h2{font-size:38px}h3{font-size:21px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.sec{padding-top:96px;scroll-margin-top:100px}
+.sec-h{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:flex-end;justify-content:space-between}
+.sec-h p{margin:10px 0 0;color:var(--mute);max-width:560px}
+button,input,select{font:inherit;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;border:0;background:var(--y);color:var(--yd);font-weight:700;cursor:pointer;text-decoration:none;box-shadow:0 12px 24px -12px rgba(230,170,0,.8);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.dk{background:#1F1F1F;color:#FFD43B;box-shadow:0 12px 24px -12px rgba(0,0,0,.6)}
+.btn.ghost{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.sm{min-height:44px;padding:0 18px;font-size:15px}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #2B6CB0;outline-offset:2px}
+.card{background:var(--card);border-radius:28px;box-shadow:var(--sh2),var(--sh)}
+.pill{display:inline-block;font-size:15px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--y);color:var(--yd)}
+.kicker{display:inline-flex;gap:8px;align-items:center;font-size:16px;font-weight:700;color:var(--mute);margin-bottom:10px}.kicker::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--y)}
+.vh{position:absolute;left:-9999px}
+.f-off{background:linear-gradient(135deg,#FFE680,#FFD43B 60%,#FFC629);color:#1F1F1F}
+.f-on{background:linear-gradient(135deg,#34343A,#1F1F1F);color:#fff}
+.f-hyb{background:linear-gradient(135deg,#FFF8DC,#FFEAA3);color:#1F1F1F}
+@keyframes flo{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="fx" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gY" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4B8"/><stop offset=".45" stop-color="#FFD43B"/><stop offset="1" stop-color="#F2A900"/></linearGradient>
+<linearGradient id="gY2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset="1" stop-color="#FFB800"/></linearGradient>
+<radialGradient id="gS" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FFFBE6"/><stop offset=".35" stop-color="#FFD43B"/><stop offset="1" stop-color="#E09A00"/></radialGradient>
+<radialGradient id="gD" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#5A5A5E"/><stop offset="1" stop-color="#111"/></radialGradient>
+<filter id="fs" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#8A5C00" flood-opacity=".3"/></filter>
+</defs></svg>
+
+<style>
+.top{position:sticky;top:14px;z-index:20;padding:0 32px}
+.top .in{max-width:1208px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:8px 8px 8px 10px;border-radius:999px;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);box-shadow:var(--sh2),0 18px 40px -24px rgba(0,0,0,.3)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;padding-right:6px}
+.logo i{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF3B0,#FFD43B 45%,#F2A900);display:grid;place-items:center}
+.logo i::after{content:"";width:14px;height:14px;border-radius:50%;background:#1F1F1F}
+.top nav{display:flex;gap:2px;margin:0 auto;flex-wrap:wrap}.top nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:16px;padding:10px 14px;border-radius:999px}.top nav a:hover{background:var(--cream)}
+.lang{display:flex;background:var(--soft);border-radius:999px;padding:4px}.lang button{border:0;background:none;color:var(--mute);padding:0 12px;font-weight:700;cursor:pointer;min-height:38px;border-radius:999px;font-size:15px}.lang button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:var(--sh2)}
+.top .btn{min-height:46px;padding:0 22px;font-size:16px}
+@media(max-width:1060px){.top nav{order:9;width:100%;justify-content:center;margin:0}.top .in{border-radius:28px}.top .cta{margin-left:auto}}
+@media(max-width:560px){.top{padding:0 10px}.top .cta{display:none}.lang{margin-left:auto}}
+</style>
+<header class="top"><div class="in">
+<a class="logo" href="#"><i aria-hidden="true"></i>Business Events</a>
+<nav id="nav"><a href="#events" data-t="navEv">Мероприятия</a><a href="#calendar" data-t="navCal">Календарь</a><a href="#how" data-t="navHow">Как попасть</a><a href="#archive" data-t="navRec">Записи</a></nav>
+<div class="lang" role="group" id="langs"><button type="button" data-l="kz" lang="kk">KZ</button><button type="button" data-l="ru" aria-pressed="true" lang="ru">RU</button><button type="button" data-l="en" lang="en">EN</button></div>
+<a class="btn cta" href="#events" data-t="reg">Зарегистрироваться</a>
+</div></header>
+
+<main id="home">
+<style>
+.hp{margin:-76px 16px 0;border-radius:40px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:700px;background:linear-gradient(150deg,light-dark(#FFF9E6,#1E1C16),light-dark(#FFEFB8,#2A2513));box-shadow:var(--sh)}
+.vis{position:relative;overflow:hidden;background:linear-gradient(160deg,#FFE680,#FFD43B 45%,#F5B400)}
+.vis svg{position:absolute;inset:0;width:100%;height:100%;filter:blur(1.5px)}
+.glass{position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(255,255,255,.6) 0 2px,transparent 2px),linear-gradient(0deg,rgba(255,255,255,.6) 0 2px,transparent 2px),radial-gradient(circle at 30% 28%,rgba(255,255,255,.45),transparent 55%),linear-gradient(135deg,rgba(255,255,255,.12),rgba(120,80,0,.12));background-size:92px 92px}
+.next{position:absolute;left:24px;right:24px;bottom:24px;max-width:430px;background:rgba(255,255,255,.72);backdrop-filter:blur(18px);border-radius:28px;padding:24px;color:#1F1F1F;box-shadow:0 24px 40px -24px rgba(90,60,0,.55)}
+.next small{font-weight:700;font-size:15px;color:#6B5A1E}.next h3{font-size:24px;margin:8px 0 10px}
+.next .meta{font-size:15px;display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:14px;color:#3B3B3B}
+.next .bar{background:rgba(31,31,31,.12)}.next .bar i{background:#1F1F1F}
+.next .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}.next .row span{font-size:15px}
+.htxt{padding:150px 56px 56px;display:flex;flex-direction:column;justify-content:center}
+.htxt h1{font-size:60px;line-height:1.03;margin-top:16px}
+mark{background:none;color:inherit;position:relative;z-index:0}mark::after{content:"";position:absolute;left:-4px;right:-4px;bottom:.05em;height:.38em;background:var(--y);border-radius:8px;z-index:-1}
+.htxt p{color:var(--mute);font-size:20px;max-width:520px;margin:20px 0 30px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:44px}
+.stats div{background:light-dark(rgba(255,255,255,.62),rgba(255,255,255,.06));backdrop-filter:blur(10px);border-radius:24px;padding:18px 14px;text-align:center;box-shadow:inset 0 0 0 1px light-dark(rgba(255,255,255,.9),rgba(255,255,255,.08))}
+.stats b{display:block;font-size:38px;line-height:1.1;letter-spacing:-.02em}.stats span{color:var(--mute);font-size:16px;line-height:1.3;display:block;margin-top:4px}
+.topics{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:34px 0 0}
+.topics span{font-size:15px;font-weight:700;padding:10px 18px;border-radius:999px;background:var(--card);box-shadow:var(--sh2);color:var(--mute)}.topics b{font-size:15px;color:var(--mute);margin-right:6px}
+@media(max-width:980px){.hp{grid-template-columns:minmax(0,1fr)}.htxt{order:-1;padding:130px 24px 36px}.vis{min-height:460px}.htxt h1{font-size:42px}}
+@media(max-width:520px){.hp{margin:-76px 8px 0;border-radius:28px}.stats b{font-size:28px}}
+</style>
+<section class="hp">
+<div class="vis">
+<svg viewBox="0 0 600 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<circle cx="150" cy="190" r="92" fill="url(#gD)"/>
+<path d="M-20 520 C 120 260, 320 640, 640 300" stroke="#1F1F1F" stroke-width="86" stroke-linecap="round" fill="none" opacity=".9"/>
+<path d="M40 140 C 260 40, 330 330, 620 160" stroke="url(#gY)" stroke-width="70" stroke-linecap="round" fill="none" filter="url(#fs)"/>
+<circle cx="440" cy="470" r="110" fill="url(#gS)" filter="url(#fs)"/>
+<circle cx="470" cy="80" r="40" fill="none" stroke="#FFF6CC" stroke-width="22"/>
+</svg>
+<div class="glass" aria-hidden="true"></div>
+<div class="next" id="nextEvent"></div>
+</div>
+<div class="htxt">
+<span class="pill" data-t="heroPill" style="align-self:flex-start">Мероприятия 2027</span>
+<h1 data-h="heroH">Конференции и встречи о технологиях для бизнеса</h1>
+<p data-t="heroP">Выберите мероприятие, зарегистрируйтесь за минуту и покажите QR-код на входе.</p>
+<div class="acts"><a class="btn" href="#events" data-t="heroBtn">Смотреть мероприятия</a><a class="btn ghost" href="#calendar" data-t="heroBtn2">Открыть календарь</a></div>
+<div class="stats" id="stats"></div>
+</div>
+</section>
+
+<style>
+.flt{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:26px 0 28px;background:var(--card);border-radius:28px;padding:10px;box-shadow:var(--sh2),var(--sh)}
+.seg{display:flex;flex-wrap:wrap;gap:2px;background:var(--soft);border-radius:999px;padding:4px}
+.seg button{border:0;background:none;min-height:42px;padding:0 16px;border-radius:999px;font-weight:700;color:var(--mute);cursor:pointer;font-size:16px}
+.seg button[aria-pressed=true]{background:light-dark(#1F1F1F,#FFD43B);color:light-dark(#fff,#1F1F1F)}
+.flt select{min-height:50px;padding:0 18px;border-radius:999px;border:0;background:var(--soft);color:var(--ink);font-weight:700;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.ev{display:flex;flex-direction:column;overflow:hidden;transition:transform .2s}.ev:hover{transform:translateY(-4px)}
+.ev-top{position:relative;overflow:hidden;padding:22px 22px 20px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start;min-height:126px}
+.ev-top::after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-50px;bottom:-110px;background:rgba(255,255,255,.35)}
+.ev-top.f-on::after{background:rgba(255,212,59,.2)}
+.dt b{display:block;font-size:56px;line-height:.95;letter-spacing:-.03em}.dt span{font-size:16px;font-weight:700;opacity:.8}
+.ev-top .tg2{display:flex;flex-direction:column;align-items:flex-end;gap:6px;position:relative;z-index:1}
+.chipw{font-size:15px;font-weight:700;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.65);color:#1F1F1F}.f-on .chipw{background:rgba(255,255,255,.14);color:#fff}.f-on .chipw.y{background:#FFD43B;color:#1F1F1F}
+.ev-b{padding:22px 24px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.ev-b .meta{font-size:16px;color:var(--mute)}
+.ev h3 a{color:var(--ink);text-decoration:none}.ev p{margin:0;color:var(--mute);font-size:16px}
+.bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--y);border-radius:99px}
+.seats{font-size:16px;color:var(--mute)}.seats b{color:var(--ink)}
+.ev .btn{margin-top:auto}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+.note{font-size:16px;color:var(--mute);margin-top:16px}
+@media(max-width:640px){.flt select{margin-left:0;width:100%}}
+</style>
+<section id="events" class="wrap sec">
+<div class="sec-h"><div><span class="kicker" data-t="k1">Афиша</span><h2 data-t="evH">Ближайшие мероприятия</h2></div></div>
+<div class="card match" id="match"></div>
+<div class="flt">
+<div class="seg" id="fFormat" role="group"></div>
+<div class="seg" id="fType" role="group"></div>
+<label class="vh" for="fCity" data-t="city">Город</label>
+<select id="fCity"></select>
+</div>
+<p class="hubnote" id="hubNote" hidden></p>
+<div class="grid" id="list"></div>
+<p class="note" data-t="demo">Демо-данные: мероприятия, даты и цифры показаны для примера.</p>
+<div class="card subb" id="subBox"></div>
+</section>
+
+<style>
+.cal{display:grid;grid-template-columns:320px minmax(0,1fr);gap:22px;margin-top:28px;align-items:start}
+.cal-side{display:flex;flex-direction:column;gap:18px}
+.mini{background:linear-gradient(160deg,#FFE680,#FFD43B 55%,#FFC629);color:#1F1F1F;border-radius:28px;padding:20px 16px 16px;box-shadow:var(--sh)}
+.mini-h{display:flex;justify-content:space-between;align-items:center;margin:0 4px 10px}.mini-h b{font-size:19px}
+.rnd{width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.55);color:#1F1F1F;font-size:20px;font-weight:700;cursor:pointer;line-height:1}
+.m7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:4px;text-align:center}
+.m7 .w{font-size:15px;font-weight:700;opacity:.7;padding:4px 0}
+.md{position:relative;height:42px;border:0;background:none;color:inherit;font-weight:700;font-size:17px;cursor:pointer;display:grid;place-items:center;padding:0}
+.md span{width:38px;height:38px;border-radius:50%;display:grid;place-items:center}
+.md:hover span{background:rgba(255,255,255,.6)}
+.md.has::after{content:"";position:absolute;bottom:0;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#1F1F1F}
+.md.inwk{background:rgba(255,255,255,.42)}.md.wkS{border-radius:999px 0 0 999px}.md.wkE{border-radius:0 999px 999px 0}
+.md.sel span,.md.sel:hover span{background:#1F1F1F;color:#FFD43B}
+.side-c{padding:22px}.side-c h3{font-size:19px;margin-bottom:12px}
+.lg{display:flex;flex-direction:column;gap:10px;font-size:17px}.lg div{display:flex;align-items:center;gap:12px}.lg i{width:22px;height:22px;border-radius:8px;flex:none}
+.mine{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}.mine li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:2px 12px;padding:10px 0;border-top:1px solid var(--line)}.mine li:first-child{border:0}
+.mine i{grid-row:span 2;width:26px;height:26px;border-radius:50%;background:var(--y);color:#1F1F1F;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px}.mine i.w{background:var(--soft);color:var(--mute)}
+.mine a{color:var(--ink);font-weight:700;text-decoration:none;font-size:16px;line-height:1.3}.mine span{font-size:15px;color:var(--mute)}
+.mute{color:var(--mute);font-size:16px;margin:0}
+.cal-main{overflow:hidden}
+.cal-hd{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.cal-hd h3{font-size:24px}.cal-hd .r{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rnd2{width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);font-size:20px;font-weight:700;cursor:pointer}
+.mgw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.mgw .w{font-size:16px;color:var(--mute);text-align:center;padding:10px 0;font-weight:700}
+.mc{min-height:116px;border-top:1px solid var(--line);border-left:1px solid var(--line);padding:6px;display:flex;flex-direction:column;gap:4px}
+.mc:nth-child(7n+1){border-left:0}.mc.we{background:light-dark(#FFFCF3,#19191B)}.mc.out{background:var(--soft);opacity:.5}
+.mc-n{align-self:flex-start;width:36px;height:36px;border-radius:50%;border:0;background:none;color:var(--ink);font-weight:700;cursor:pointer;font-size:17px}
+.mc.sel .mc-n{background:var(--y);color:#1F1F1F}
+.chip{display:block;border-radius:10px;padding:6px 9px;font-size:15px;line-height:1.25;text-decoration:none;font-weight:700}
+.chip span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:400}
+.wkx{overflow-x:auto;position:relative}
+.wk{min-width:780px;display:grid;grid-template-columns:64px repeat(7,minmax(0,1fr))}
+.wc0{font-size:14px;color:var(--mute);display:grid;place-items:center;font-weight:700}
+.wd{border:0;background:none;padding:12px 4px;cursor:pointer;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:2px}
+.wd b{font-size:26px;line-height:1.1;padding:2px 10px;border-radius:12px}.wd span{font-size:15px;font-weight:700}
+.wd.sel b{background:var(--y);color:#1F1F1F}.wd.sel span{color:var(--ink)}
+.tcol{position:relative;border-top:1px solid var(--line)}.tcol span{position:absolute;right:10px;font-size:15px;color:var(--mute);transform:translateY(-50%)}
+.dcol{position:relative;border-left:1px solid var(--line);border-top:1px solid var(--line);background:repeating-linear-gradient(180deg,transparent 0 51px,var(--line) 51px 52px)}
+.dcol.we{background-color:light-dark(#FFFCF3,#19191B)}
+.blk{position:absolute;left:6px;right:6px;border-radius:16px;padding:10px;text-decoration:none;display:flex;flex-direction:column;gap:2px;overflow:hidden;box-shadow:0 12px 22px -14px rgba(0,0,0,.45);transition:transform .15s;z-index:1}
+.blk:hover{transform:scale(1.03)}
+.blk b{font-size:16px;hyphens:auto;overflow-wrap:anywhere;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.blk span{font-size:15px;opacity:.8}
+.blk em{font-style:normal;font-size:14px;font-weight:700;margin-top:auto;align-self:flex-start;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.62);color:#1F1F1F}.blk.f-on em{background:#FFD43B}
+.wk-empty{position:absolute;left:0;right:0;top:140px;display:flex;justify-content:center;pointer-events:none;z-index:2}
+.wk-empty div{pointer-events:auto;text-align:center;padding:22px 26px;display:flex;flex-direction:column;gap:12px;align-items:center}
+@media(max-width:960px){.cal{grid-template-columns:minmax(0,1fr)}.cal-side{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}}
+@media(max-width:640px){.mc{min-height:70px;padding:3px}.chip{padding:3px 5px}.chip span{display:none}.cal-hd .r{margin-left:0}}
+</style>
+<section id="calendar" class="wrap sec">
+<div class="sec-h"><div><span class="kicker" data-t="k2">Даты</span><h2 data-t="calH">Календарь мероприятий</h2><p data-t="calP">Все даты в одном месте.</p></div><div class="seg" id="calMode" role="group"></div></div>
+<div class="cal">
+<aside class="cal-side"><div class="mini" id="mini"></div><div class="card side-c" id="legend"></div><div class="card side-c" id="mine"></div></aside>
+<div class="card cal-main"><div class="cal-hd" id="calHd"></div><div id="calBody"></div></div>
+</div>
+</section>
+
+<style>
+.folds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:64px}
+.fold{position:relative;border-radius:0 28px 28px 28px;padding:30px 26px 24px;min-height:300px;display:flex;flex-direction:column;box-shadow:var(--sh)}
+.fold::before{content:"";position:absolute;left:0;top:-30px;width:48%;height:32px;border-radius:22px 0 0 0;background:inherit;clip-path:polygon(0 0,78% 0,100% 100%,0 100%)}
+.fold.a{background:linear-gradient(180deg,#FFE680,#FFD43B)}.fold.a::before{background:#FFE680}
+.fold.b{background:linear-gradient(180deg,#34343A,#1F1F1F);color:#fff}.fold.b::before{background:#34343A}
+.fold.c{background:linear-gradient(180deg,#FFF6D6,#FFE9A0)}.fold.c::before{background:#FFF6D6}
+.fold svg{width:150px;height:96px;align-self:flex-end;margin:-6px -6px 8px 0}
+.fold h3{font-size:24px}.fold p{margin:10px 0 0;font-size:16px;opacity:.8}
+.fold .ft{margin-top:auto;padding-top:20px;display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:700}
+.fold .ft i{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:rgba(255,255,255,.6);color:#1F1F1F;font-size:18px}.fold.b .ft i{background:#FFD43B}
+@media(max-width:860px){.folds{grid-template-columns:minmax(0,1fr);gap:56px}}
+</style>
+<section id="how" class="wrap sec">
+<div class="sec-h"><div><span class="kicker" data-t="k3">Регистрация</span><h2 data-t="howH">Как попасть на мероприятие</h2></div><p data-t="howP">Три шага, никаких личных кабинетов и паролей для регистрации.</p></div>
+<div class="folds">
+<div class="fold a"><svg viewBox="0 0 220 140" aria-hidden="true"><rect x="40" y="26" width="140" height="100" rx="18" fill="#fff" filter="url(#fs)"/><rect x="40" y="26" width="140" height="32" rx="16" fill="#1F1F1F"/><rect x="40" y="44" width="140" height="14" fill="#1F1F1F"/><g fill="#FFD43B"><circle cx="66" cy="78" r="7"/><circle cx="96" cy="78" r="7" fill="#F0E8D2"/><circle cx="126" cy="78" r="7" fill="#F0E8D2"/><circle cx="156" cy="78" r="7" fill="#F0E8D2"/><circle cx="66" cy="104" r="7" fill="#F0E8D2"/><circle cx="96" cy="104" r="7"/><circle cx="126" cy="104" r="7" fill="#F0E8D2"/></g><circle cx="182" cy="32" r="22" fill="url(#gS)"/></svg><h3 data-t="how1">Выберите мероприятие</h3><p data-t="how1p"></p><div class="ft"><span>01</span></div></div>
+<div class="fold b"><svg viewBox="0 0 220 140" aria-hidden="true"><rect x="70" y="10" width="66" height="122" rx="16" fill="#111" stroke="#55555A" stroke-width="3"/><rect x="78" y="22" width="50" height="98" rx="9" fill="#2E2E33"/><rect x="104" y="40" width="92" height="42" rx="18" fill="url(#gY)" filter="url(#fs)"/><text x="150" y="68" text-anchor="middle" font-family="Arial" font-weight="700" font-size="20" fill="#1F1F1F">1234</text><circle cx="40" cy="104" r="20" fill="none" stroke="url(#gY2)" stroke-width="12"/></svg><h3 data-t="how2">Зарегистрируйтесь</h3><p data-t="how2p"></p><div class="ft"><span>02</span></div></div>
+<div class="fold c"><svg viewBox="0 0 220 140" aria-hidden="true"><rect x="62" y="14" width="104" height="104" rx="20" fill="#fff" filter="url(#fs)"/><g fill="none" stroke="#1F1F1F" stroke-width="6"><rect x="76" y="28" width="24" height="24" rx="5"/><rect x="128" y="28" width="24" height="24" rx="5"/><rect x="76" y="80" width="24" height="24" rx="5"/></g><g fill="#FFC629"><rect x="110" y="64" width="10" height="10" rx="2"/><rect x="128" y="82" width="10" height="10" rx="2"/><rect x="142" y="96" width="10" height="10" rx="2"/><rect x="110" y="94" width="10" height="10" rx="2"/></g><circle cx="182" cy="112" r="20" fill="url(#gS)"/></svg><h3 data-t="how3">Покажите QR-код</h3><p data-t="how3p"></p><div class="ft"><span>03</span></div></div>
+</div>
+</section>
+
+<style>
+.arch-h{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+.tgl{display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer;background:var(--card);padding:10px 18px;border-radius:999px;box-shadow:var(--sh2)}.tgl input{width:22px;height:22px;accent-color:#1F1F1F}
+.arch{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:24px;margin-top:28px}
+.arch .card{padding:26px}.arch p{margin:8px 0 0;color:var(--mute);font-size:16px}
+.rec{display:inline-flex;gap:8px;align-items:center;margin-top:16px;font-size:14px;font-weight:700;padding:6px 14px;border-radius:999px;background:var(--soft);color:var(--mute)}.rec.y{background:var(--y);color:#1F1F1F}
+</style>
+<section id="archive" class="wrap sec">
+<div class="arch-h"><div><span class="kicker" data-t="k4">Архив</span><h2 data-t="archH">Прошедшие мероприятия и записи</h2></div><label class="tgl"><input type="checkbox" id="onlyRec"><span data-t="onlyRec">Только с записью</span></label></div>
+<div class="arch" id="arch"></div>
+</section>
+</main>
+
+<style>
+.evp-hero{position:relative;overflow:hidden;margin:-76px 16px 0;border-radius:40px;background:linear-gradient(150deg,#FFF3C4,#FFE27A 55%,#FFD43B);color:#1F1F1F}
+.evp-hero::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-120px;top:-80px;background:radial-gradient(circle at 35% 30%,#FFFBE6,#FFD43B 45%,#E09A00);opacity:.55}
+.evp-hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(31,31,31,.08) 1px,transparent 1.4px);background-size:24px 24px;pointer-events:none}
+.evp-hero .wrap{position:relative;z-index:1;padding-top:120px;padding-bottom:52px}
+.back{color:#1F1F1F;text-decoration:none;font-weight:700;display:inline-flex;align-items:center;margin-bottom:18px;min-height:44px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.6)}
+.evp-hero h1{font-size:50px;max-width:860px;margin:14px 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chips span{background:rgba(255,255,255,.65);border-radius:999px;padding:8px 16px;font-size:16px;font-weight:700}
+.evp{display:flex;flex-wrap:wrap;gap:40px;padding-top:48px;padding-bottom:20px;align-items:flex-start}
+.evp-main{flex:999 1 560px;display:flex;flex-direction:column;gap:44px}
+.evp-side{flex:1 1 400px}
+@media(min-width:1000px){.evp-side{position:sticky;top:100px}}
+.prog{display:flex;flex-direction:column;padding:8px}.prog div{display:flex;gap:18px;padding:14px;border-bottom:1px solid var(--line);align-items:baseline}.prog div:last-child{border:0}.prog b{flex:none;font-size:15px;background:var(--cream);padding:4px 12px;border-radius:999px}
+.spk{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.spk div{background:var(--card);border-radius:24px;padding:22px;box-shadow:var(--sh2)}.spk i{display:block;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFFBE6,#FFD43B 45%,#E09A00);margin-bottom:14px}.spk span{color:var(--mute);font-size:15px}
+.place{padding:28px}.place p{margin:6px 0 0;color:var(--mute)}
+.reg{padding:30px 26px 26px}
+.f{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}.f label{font-size:15px;font-weight:700}
+.f input,.f select{min-height:52px;padding:0 16px;border:2px solid transparent;border-radius:16px;background:var(--soft);color:var(--ink);width:100%}
+.f input:focus,.f select:focus{border-color:var(--y);background:var(--card)}
+.f input[aria-invalid=true],.f select[aria-invalid=true]{border-color:var(--err)}
+.e{color:var(--err);font-size:14px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:480px){.row2{grid-template-columns:minmax(0,1fr)}}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:6px 0 10px;cursor:pointer}.chk input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:#1F1F1F}
+.alert{background:light-dark(#FDECEA,#3A1F1D);color:var(--err);border-radius:14px;padding:12px 14px;font-size:15px;margin-bottom:12px}
+.code{font-size:28px;letter-spacing:10px;text-align:center}
+.ok{display:flex;gap:12px;align-items:center;color:var(--ok);font-weight:700;font-size:20px;margin-bottom:6px}
+.ticket{display:flex;flex-direction:column;align-items:center;background:linear-gradient(160deg,#FFE680,#FFD43B 55%,#FFC629);color:#1F1F1F;border-radius:24px;padding:22px;margin:16px 0}
+.ticket #qr{background:#fff;padding:10px;border-radius:14px}.ticket #qr svg{display:block}
+.steps{display:flex;flex-direction:column;gap:10px;margin-top:8px}.steps div{display:flex;gap:12px;font-size:15px}.steps b{flex:none;width:96px}
+.link{background:none;border:0;color:var(--ink);text-decoration:underline;cursor:pointer;padding:8px 0;font-weight:700}
+</style>
+<div id="eventView" hidden>
+<section class="evp-hero"><div class="wrap">
+<a class="back" href="#events" data-t="back">← Все мероприятия</a>
+<div id="evTags"></div>
+<h1 id="evTitle"></h1>
+<div class="chips" id="evChips"></div>
+<p class="timer" id="evTimer"></p>
+<button type="button" class="btn dk" id="evCta" style="margin-top:22px">Зарегистрироваться</button>
+<div class="stsw" id="evStSw"></div>
+</div></section>
+<div class="wrap evp">
+<div class="evp-main">
+<section id="evMat" hidden></section>
+<section><h2 data-t="about">О мероприятии</h2><p id="evAbout" style="color:var(--mute);max-width:700px;margin-top:14px"></p></section>
+<section><h2 style="margin-bottom:16px" data-t="prog">Программа</h2><div class="card prog" id="evProg"></div></section>
+<section><h2 style="margin-bottom:16px" data-t="spk">Спикеры</h2><div class="spk" id="evSpk"></div></section>
+<section class="card place"><h2 style="font-size:26px" data-t="venue">Где встречаемся</h2><p id="evPlace"></p></section>
+</div>
+<aside class="evp-side" id="register"><div class="card reg" id="regBox"></div></aside>
+</div>
+</div>
+
+<style>
+.foot{background:var(--dark);color:#D9D6CE;border-radius:36px;padding:40px;margin:96px 0 24px;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:28px;font-size:16px}
+.foot .logo{color:#fff}.foot h3{color:#fff;font-size:17px;margin-bottom:10px}.foot a{color:#D9D6CE;text-decoration:none;display:block;padding:4px 0}.foot a:hover{color:#FFD43B}
+@media(max-width:760px){.foot{grid-template-columns:minmax(0,1fr);padding:28px}}
+</style>
+<style>
+.match{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:flex-end;padding:22px 24px;margin-top:26px}
+.match .mh{flex:1 1 260px}.match h3{margin-bottom:4px}.match p{margin:0;color:var(--mute);font-size:16px}
+.match label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:15px;flex:1 1 180px}
+.match select,.subf select,.subf input{min-height:50px;padding:0 16px;border-radius:999px;border:2px solid transparent;background:var(--soft);color:var(--ink);font-weight:700}
+.fit{background:var(--cream);border-radius:14px;padding:8px 12px;font-weight:700;font-size:15px}.fit small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.hubnote{background:var(--cream);border-radius:18px;padding:14px 18px;margin:0 0 18px;font-weight:700}
+.subb{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;padding:24px;margin-top:28px}.subb .mh{flex:1 1 280px}.subb h3{margin-bottom:4px}.subb p{margin:0;color:var(--mute)}
+.subf{display:flex;flex-wrap:wrap;gap:10px;flex:2 1 420px}.subf input{flex:2 1 200px;font-weight:400}.subf select{flex:1 1 150px}
+.okm{color:var(--ok)!important;font-weight:700}
+.timer{margin:16px 0 0;font-size:18px}.timer:empty{display:none}
+.stsw{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:20px;font-size:14px;font-weight:700}
+.stsw button{border:0;border-radius:999px;padding:8px 14px;background:rgba(255,255,255,.55);color:#1F1F1F;font-weight:700;font-size:14px;cursor:pointer}.stsw button[aria-pressed=true]{background:#1F1F1F;color:#FFD43B}
+.mats{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}.mats .card{padding:20px;display:flex;flex-direction:column;gap:6px}.mats i{font-style:normal;width:44px;height:44px;border-radius:50%;background:var(--y);color:#1F1F1F;display:grid;place-items:center;font-size:18px}.mats span{font-size:14px;color:var(--mute)}
+.fs{border:0;padding:0;margin:0 0 12px}.fs legend{font-size:15px;font-weight:700;padding:0;margin-bottom:8px}.fs legend small{font-weight:400;color:var(--mute)}
+.qb{background:var(--cream);border-radius:20px;padding:16px!important}.qb legend{float:left;width:100%;margin-bottom:10px}
+.tops{display:flex;flex-wrap:wrap;gap:8px;clear:both}.tops button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:700;font-size:15px;cursor:pointer;min-height:42px}.tops button[aria-pressed=true]{background:#1F1F1F;border-color:#1F1F1F;color:#FFD43B}
+.f textarea{min-height:90px;padding:12px 16px;border:2px solid transparent;border-radius:16px;background:var(--soft);color:var(--ink);width:100%;font:inherit;font-size:17px;resize:vertical}
+.qb .f textarea{background:var(--card)}
+.qto{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;font-size:15px}.qto>span{font-weight:700;flex-basis:100%}.qto .chk{margin:4px 0}
+.prods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pc{display:flex;gap:10px;align-items:center;background:var(--soft);border-radius:14px;padding:10px 12px;font-size:15px;cursor:pointer}.pc input{width:20px;height:20px;accent-color:#1F1F1F;flex:none}
+@media(max-width:480px){.prods{grid-template-columns:minmax(0,1fr)}}
+.warn{background:var(--cream);border-radius:12px;padding:10px 12px;font-size:15px;margin:-6px 0 12px}
+.acts3{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.qbox{background:var(--soft);border-radius:18px;padding:14px 16px;margin:12px 0;font-size:15px}.qbox p{margin:6px 0}.qbox span{color:var(--mute)}.qbox ol{margin:8px 0;padding-left:22px}
+.rate{display:flex;gap:8px}.rate label{cursor:pointer}.rate input{position:absolute;opacity:0}.rate span{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--soft);font-weight:700;font-size:19px}.rate input:checked+span{background:#1F1F1F;color:#FFD43B}.rate input:focus-visible+span{outline:3px solid #2B6CB0}
+#liveView{padding:0 16px}.live-wrap{max-width:520px;margin:20px auto 0}.phone{padding:26px 22px;border-radius:36px}
+.now{background:linear-gradient(160deg,#FFE680,#FFD43B);border-radius:20px;padding:16px;color:#1F1F1F;display:flex;flex-direction:column;gap:8px}.now small{display:block;font-size:13px;font-weight:700;opacity:.7}
+.lvtabs{width:100%}.lvtabs button{flex:1}
+.qs{display:flex;flex-direction:column;gap:10px}.qi{background:var(--soft);border-radius:18px;padding:14px 16px}.qi p{margin:0 0 8px}.qm{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}.qm small{color:var(--mute);font-size:14px}
+.like{border:0;border-radius:999px;padding:8px 14px;background:var(--card);color:var(--ink);font-weight:700;cursor:pointer;min-height:40px}.like[aria-pressed=true]{background:#1F1F1F;color:#FFD43B}
+.auto{font-size:15px;background:var(--card);border-radius:12px;padding:10px 12px;margin-top:8px!important}
+.qpanel{padding:24px}.qh{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+.qc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}.qc div{background:var(--soft);border-radius:16px;padding:12px 14px}.qc b{display:block;font-size:28px}.qc span{font-size:14px;color:var(--mute)}
+.sum{background:var(--cream);border-radius:16px;padding:12px 14px;font-size:15px;margin-bottom:14px}.scr{background:#1F1F1F;color:#fff;border-radius:16px;padding:14px 16px;margin-bottom:14px}.scr small{display:block;color:#FFD43B;font-weight:700;font-size:13px}
+.qf{margin-bottom:14px}.qf button{font-size:14px;padding:0 12px}
+.st.cancel{background:light-dark(#FDECEA,#3A1F1D);color:var(--err)}.st.inv{background:var(--cream);color:var(--ink)}
+.gt td small+small{margin-top:2px}
+.qi .acts2{margin-top:8px}.qi .acts2 button{background:var(--card)}.qi .st.reg{background:var(--card)}
+@media(max-width:700px){.qc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div id="liveView" hidden><section class="live-wrap"><div class="card phone" id="phone" aria-live="polite"></div></section></div>
+<style>
+.adm-hero{position:relative;overflow:hidden;margin:-76px 16px 0;border-radius:40px;background:linear-gradient(150deg,#2A2A2E,#1F1F1F);color:#fff}
+.adm-hero::before{content:"";position:absolute;width:380px;height:380px;border-radius:50%;right:-100px;top:-90px;background:radial-gradient(circle at 35% 30%,#FFF3B0,#FFD43B 45%,#E09A00);opacity:.9}
+.adm-hero .wrap{position:relative;padding-top:120px;padding-bottom:44px}
+.adm-hero .back{background:rgba(255,255,255,.12);color:#fff}
+.adm-hero h1{font-size:48px;margin:14px 0 12px;color:#fff}.adm-hero p{color:#D9D6CE;max-width:760px;margin:0 0 22px}
+.adm-hero label{display:inline-flex;flex-wrap:wrap;gap:12px;align-items:center;font-weight:700}
+.adm-hero select{min-height:52px;padding:0 18px;border-radius:999px;border:0;background:#fff;color:#1F1F1F;font-weight:700;max-width:100%}
+.adm-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:28px}
+.adm-stats div{padding:20px 22px}.adm-stats b{display:block;font-size:40px;line-height:1.05;letter-spacing:-.02em}.adm-stats span{font-size:16px;color:var(--mute)}
+.adm-stats div:first-child{background:linear-gradient(160deg,#FFE680,#FFD43B);color:#1F1F1F}.adm-stats div:first-child span{color:#3B3B3B}
+.adm-grid{display:flex;flex-wrap:wrap;gap:22px;margin-top:22px;align-items:flex-start}
+.adm-main{flex:999 1 620px;display:flex;flex-direction:column;gap:22px}
+.adm-side{flex:1 1 360px;padding:26px}@media(min-width:1100px){.adm-side{position:sticky;top:100px}}
+.scan{padding:24px;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}.scan>div:first-child{flex:1 1 300px}.scan h3{margin-bottom:6px}
+.scan-r{display:flex;gap:10px;flex:1 1 300px}.scan-r input{flex:1;min-height:54px;border-radius:999px;border:2px solid transparent;background:var(--soft);color:var(--ink);padding:0 20px;font-weight:700}
+.scan-r input:focus{border-color:var(--y);background:var(--card)}
+.scan-msg{flex-basis:100%;margin:0;font-weight:700;font-size:16px}.scan-msg:empty{display:none}
+.tblw{overflow-x:auto;padding:6px}
+.gt{width:100%;border-collapse:collapse;min-width:720px;font-size:16px}
+.gt th{text-align:left;font-size:15px;color:var(--mute);padding:14px 12px;border-bottom:1px solid var(--line)}
+.gt td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}.gt tr:last-child td{border:0}
+.gt tbody tr{cursor:pointer}.gt tbody tr:hover td{background:var(--cream)}.gt tr.on td{background:var(--cream)}
+.gt td small{display:block;color:var(--mute);font-size:14px}
+.st{display:inline-block;font-size:14px;font-weight:700;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.st.reg{background:var(--soft);color:var(--ink)}.st.conf{background:#FFD43B;color:#1F1F1F}.st.came{background:#CFEFD9;color:#145A36}.st.wait{background:light-dark(#E9E6DE,#333);color:var(--mute)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px;background:#1F1F1F;color:#FFD43B;margin-left:6px}
+.acts2{display:flex;gap:6px;flex-wrap:wrap}.acts2 button{min-height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--soft);color:var(--ink);font-weight:700;font-size:14px;cursor:pointer}
+.acts2 button[aria-pressed=true]{background:#1F1F1F;color:#FFD43B}
+.cos{padding:24px}.cos h3{margin-bottom:12px}.co-r{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.co-r:first-of-type{border:0}.co-r b{flex:1 1 220px}.co-r span{color:var(--mute);font-size:15px}
+.adm-side h2{font-size:26px}.adm-side .sub{color:var(--mute);margin:4px 0 16px}
+.tk{display:flex;gap:14px;align-items:center;background:linear-gradient(160deg,#FFE680,#FFD43B);border-radius:20px;padding:12px;color:#1F1F1F;margin-bottom:18px}.tk div:first-child{background:#fff;border-radius:12px;padding:6px;flex:none}
+.crm{display:flex;flex-direction:column;gap:10px;margin:10px 0 20px}
+.crm div{border-radius:16px;background:var(--soft);padding:12px 14px}.crm b{display:block;font-size:15px}.crm span{font-size:15px;color:var(--mute)}
+.crm div.y{background:var(--cream);box-shadow:inset 4px 0 0 #FFD43B}
+.tl{list-style:none;margin:10px 0 0;padding:0}.tl li{display:grid;grid-template-columns:14px 1fr;gap:12px;padding:8px 0;font-size:15px}
+.tl i{width:12px;height:12px;border-radius:50%;margin-top:5px;background:var(--line)}.tl li.done i{background:#1F7A4D}.tl li span{color:var(--mute);display:block;font-size:14px}
+@media(max-width:900px){.adm-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.adm-hero h1{font-size:36px}}
+</style>
+<div id="adminView" hidden lang="ru">
+<section class="adm-hero"><div class="wrap">
+<a class="back" href="#">← На сайт</a><br>
+<span class="pill">Только для команды</span>
+<h1>Кабинет организатора</h1>
+<p>Демо: так команда видит гостей после регистрации. В рабочей версии эти данные живут в Creatio, а этот экран можно собрать там же или отдельной страницей.</p>
+<label>Мероприятие <select id="admEv"></select></label>
+</div></section>
+<div class="wrap">
+<div class="adm-stats" id="admStats"></div>
+<div class="adm-grid">
+<div class="adm-main">
+<form class="card scan" id="admScanF" novalidate><div><h3>Вход по QR</h3><p class="mute">На входе сканер считывает номер билета из QR. Для демо введите номер из таблицы.</p></div><div class="scan-r"><label class="vh" for="admScan">Номер билета</label><input id="admScan" placeholder="№1234" autocomplete="off"><button class="btn dk">Отметить</button></div><p id="admMsg" role="status" class="scan-msg"></p></form>
+<div class="card tblw"><table class="gt" id="admTbl"></table></div>
+<div class="card qpanel" id="admQ"></div>
+<div class="card cos" id="admHub" hidden></div>
+<div class="card cos"><h3>Компании на мероприятии</h3><p class="mute" style="margin-bottom:8px">Гости сгруппированы по БИН, как будут лежать в Creatio</p><div id="admCos"></div></div>
+</div>
+<aside class="card adm-side" id="admSide" aria-live="polite"></aside>
+</div>
+</div>
+</div>
+
+<footer class="wrap"><div class="foot">
+<div><a class="logo" href="#"><i aria-hidden="true"></i>Business Events</a><p data-t="foot" style="margin:12px 0 0;max-width:340px"></p></div>
+<div><h3 data-t="navLbl">Разделы</h3><a href="#events" data-t="navEv"></a><a href="#calendar" data-t="navCal"></a><a href="#how" data-t="navHow"></a><a href="#archive" data-t="navRec"></a><a href="#admin" data-t="orgNav" style="color:#FFD43B"></a></div>
+<div><h3 data-t="q">Вопросы:</h3><span>events@company.kz</span><br><span>+7 700 000 00 00</span></div>
+</div></footer>
+
+<script>
+{
+const T={
+ru:{navEv:'Мероприятия',navHow:'Как попасть',navRec:'Записи',navLbl:'Разделы',langLbl:'Язык',heroPill:'Мероприятия 2027',heroH:'Конференции и встречи о технологиях для бизнеса',heroP:'Выберите мероприятие, зарегистрируйтесь за минуту и покажите QR-код на входе. Без очередей и лишних шагов.',heroBtn:'Смотреть мероприятия',
+ st1:'мероприятий до конца марта',st2:'города офлайн',st3:'с онлайн-участием',nextS:'Ближайшее с местами',left:(n,m)=>`Осталось <b>${n}</b> мест из ${m}`,reg:'Зарегистрироваться',wait:'В лист ожидания',sold:'<b>Мест нет</b>, можно встать в лист ожидания',
+ evH:'Ближайшие мероприятия',city:'Город',fmtLbl:'Формат',typLbl:'Тип',empty:'По этим фильтрам мероприятий нет. Попробуйте другой город или формат.',demo:'Демо-данные: мероприятия, даты и цифры показаны для примера.',
+ howH:'Как попасть на мероприятие',how1:'Выберите мероприятие',how1p:'По формату, типу и городу. Сразу видно, сколько мест осталось.',how2:'Зарегистрируйтесь',how2p:'Короткая форма и код из SMS. Можно зарегистрировать коллегу.',how3:'Покажите QR-код',how3p:'Билет придёт на почту. На входе сканируем QR и сразу выдаём бейдж.',
+ archH:'Прошедшие мероприятия и записи',onlyRec:'Только с записью',hasRec:'Есть запись',photo:'Фотоотчёт',
+ back:'← Все мероприятия',about:'О мероприятии',prog:'Программа',spk:'Спикеры',venue:'Где встречаемся',aboutAdd:' Для руководителей и специалистов, которые отвечают за технологии и развитие бизнеса.',
+ regH:'Регистрация',regLeft:(n,m)=>`Осталось <b>${n}</b> мест из ${m}. От одной компании до 3 участников.`,regSold:'<b>Мест нет.</b> Оставьте данные, и мы напишем, если место освободится.',
+ fn:'Имя',ln:'Фамилия',pos:'Должность',co:'Компания',bin:'БИН компании',cityF:'Город',em:'Рабочий email',ph:'Телефон',sph:'Сфера деятельности',int:'Что вам интересно',choose:'Выберите',binPh:'12 цифр',
+ pd:'Согласен(на) на обработку персональных данных',mk:'Хочу получать приглашения на следующие мероприятия',getCode:'Получить код по SMS',joinWait:'Встать в лист ожидания',
+ eReq:'Заполните поле',eBin:'БИН состоит из 12 цифр',eEm:'Проверьте email',ePh:'Номер в формате +7 7XX XXX XX XX',eSph:'Выберите сферу',eInt:'Выберите тему',ePd:'Нужно согласие на обработку данных',eAll:'Проверьте отмеченные поля',eLim:'От этой компании уже зарегистрированы 3 участника. Это максимум для мероприятия.',eDup:'С этим номером уже есть регистрация на это мероприятие.',
+ smsH:'Подтвердите телефон',smsP:p=>`Мы отправили код на ${p}. Демо-код: <b>1234</b>`,smsL:'Код из SMS',confirm:'Подтвердить',edit:'Изменить данные',eCode:'Неверный код. Для демо введите 1234.',
+ done:'Вы зарегистрированы',doneW:'Вы в листе ожидания',msgW:e=>`Напишем на ${e}, если место освободится.`,msgOn:e=>`Ссылка на эфир придёт на ${e} за день до начала.`,msgOff:e=>`Билет отправили на ${e}. Покажите QR-код на входе.`,ticket:'Билет',nextH:'Что будет дальше',
+ s3:'За 3 дня',s3t:'Напомним и пришлём программу',s1:'За 1 день',s1off:'Адрес, парковка и QR-код',s1on:'Ссылка на трансляцию',sIn:'На входе',sInT:'Скан QR, бейдж без очереди',sAft:'После',sAftT:'Запись, материалы и запись на демо',more:'Зарегистрировать коллегу',qrL:'QR-код билета',
+ foot:'Business Events, раздел мероприятий для корпоративных клиентов',q:'Вопросы:',title:'Мероприятия для бизнеса',all:'Все',allT:'Все типы',allC:'Все города',
+ M:['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],
+ F:{off:'Офлайн',on:'Онлайн',hyb:'Офлайн и онлайн'},TY:{conf:'Конференция',web:'Вебинар',bf:'Бизнес-завтрак',meet:'Митап'},C:{ast:'Астана',alm:'Алматы',on:'Онлайн'},
+ SPH:['Финансы и банки','Ритейл','Производство','Логистика','Госсектор','IT и телеком','Другое'],INT:['Связь и интернет для офиса','Облачные решения','Кибербезопасность','IoT и мониторинг','Видеонаблюдение','Другое']},
+kz:{navEv:'Іс-шаралар',navHow:'Қалай қатысуға болады',navRec:'Жазбалар',navLbl:'Бөлімдер',langLbl:'Тіл',heroPill:'2027 жылғы іс-шаралар',heroH:'Бизнеске арналған технологиялар туралы конференциялар мен кездесулер',heroP:'Іс-шараны таңдаңыз, бір минутта тіркеліңіз және кіреберісте QR-кодты көрсетіңіз. Кезексіз әрі артық қадамсыз.',heroBtn:'Іс-шараларды көру',
+ st1:'наурыздың соңына дейінгі іс-шара',st2:'офлайн қала',st3:'онлайн қатысумен',nextS:'Орын бар ең жақын іс-шара',left:(n,m)=>`${m} орынның <b>${n}</b> орны қалды`,reg:'Тіркелу',wait:'Күту тізіміне',sold:'<b>Орын жоқ</b>, күту тізіміне жазылуға болады',
+ evH:'Жақындағы іс-шаралар',city:'Қала',fmtLbl:'Формат',typLbl:'Түрі',empty:'Бұл сүзгілер бойынша іс-шара жоқ. Басқа қаланы немесе форматты таңдап көріңіз.',demo:'Демо-деректер: іс-шаралар, күндер мен сандар мысал ретінде көрсетілген.',
+ howH:'Іс-шараға қалай қатысуға болады',how1:'Іс-шараны таңдаңыз',how1p:'Формат, түрі және қала бойынша. Қанша орын қалғаны бірден көрінеді.',how2:'Тіркеліңіз',how2p:'Қысқа форма және SMS-код. Әріптесіңізді де тіркей аласыз.',how3:'QR-кодты көрсетіңіз',how3p:'Билет поштаға келеді. Кіреберісте QR-ды сканерлеп, бейджді бірден береміз.',
+ archH:'Өткен іс-шаралар және жазбалар',onlyRec:'Тек жазбасы барлар',hasRec:'Жазбасы бар',photo:'Фотоесеп',
+ back:'← Барлық іс-шаралар',about:'Іс-шара туралы',prog:'Бағдарлама',spk:'Спикерлер',venue:'Қай жерде кездесеміз',aboutAdd:' Технологиялар мен бизнесті дамытуға жауапты басшылар мен мамандарға арналған.',
+ regH:'Тіркеу',regLeft:(n,m)=>`${m} орынның <b>${n}</b> орны қалды. Бір компаниядан 3 қатысушыға дейін.`,regSold:'<b>Орын жоқ.</b> Деректеріңізді қалдырыңыз, орын босаса, хабарлаймыз.',
+ fn:'Аты',ln:'Тегі',pos:'Лауазымы',co:'Компания',bin:'Компанияның БСН',cityF:'Қала',em:'Жұмыс email-ы',ph:'Телефон',sph:'Қызмет саласы',int:'Сізді не қызықтырады',choose:'Таңдаңыз',binPh:'12 цифр',
+ pd:'Дербес деректерді өңдеуге келісемін',mk:'Келесі іс-шараларға шақырулар алғым келеді',getCode:'SMS арқылы код алу',joinWait:'Күту тізіміне жазылу',
+ eReq:'Өрісті толтырыңыз',eBin:'БСН 12 цифрдан тұрады',eEm:'Email-ды тексеріңіз',ePh:'Нөмір +7 7XX XXX XX XX форматында',eSph:'Саланы таңдаңыз',eInt:'Тақырыпты таңдаңыз',ePd:'Деректерді өңдеуге келісім қажет',eAll:'Белгіленген өрістерді тексеріңіз',eLim:'Бұл компаниядан 3 қатысушы тіркелген. Бұл іс-шара үшін ең көбі осы.',eDup:'Бұл нөмірмен осы іс-шараға тіркеу бар.',
+ smsH:'Телефонды растаңыз',smsP:p=>`Кодты ${p} нөміріне жібердік. Демо-код: <b>1234</b>`,smsL:'SMS-тегі код',confirm:'Растау',edit:'Деректерді өзгерту',eCode:'Код қате. Демо үшін 1234 енгізіңіз.',
+ done:'Сіз тіркелдіңіз',doneW:'Сіз күту тізіміндесіз',msgW:e=>`Орын босаса, ${e} поштасына жазамыз.`,msgOn:e=>`Эфир сілтемесі басталудан бір күн бұрын ${e} поштасына келеді.`,msgOff:e=>`Билетті ${e} поштасына жібердік. Кіреберісте QR-кодты көрсетіңіз.`,ticket:'Билет',nextH:'Әрі қарай не болады',
+ s3:'3 күн бұрын',s3t:'Еске саламыз және бағдарламаны жібереміз',s1:'1 күн бұрын',s1off:'Мекенжай, тұрақ және QR-код',s1on:'Трансляция сілтемесі',sIn:'Кіреберісте',sInT:'QR сканерлеу, бейдж кезексіз',sAft:'Кейін',sAftT:'Жазба, материалдар және демоға жазылу',more:'Әріптесті тіркеу',qrL:'Билеттің QR-коды',
+ foot:'Business Events, корпоративтік клиенттерге арналған іс-шаралар бөлімі',q:'Сұрақтар:',title:'Бизнеске арналған іс-шаралар',all:'Барлығы',allT:'Барлық түрі',allC:'Барлық қалалар',
+ M:['қаңтар','ақпан','наурыз','сәуір','мамыр','маусым','шілде','тамыз','қыркүйек','қазан','қараша','желтоқсан'],
+ F:{off:'Офлайн',on:'Онлайн',hyb:'Офлайн және онлайн'},TY:{conf:'Конференция',web:'Вебинар',bf:'Бизнес-таңғы ас',meet:'Митап'},C:{ast:'Астана',alm:'Алматы',on:'Онлайн'},
+ SPH:['Қаржы және банктер','Ритейл','Өндіріс','Логистика','Мемлекеттік сектор','IT және телеком','Басқа'],INT:['Кеңсеге арналған байланыс және интернет','Бұлттық шешімдер','Киберқауіпсіздік','IoT және мониторинг','Бейнебақылау','Басқа']},
+en:{navEv:'Events',navHow:'How to attend',navRec:'Recordings',navLbl:'Sections',langLbl:'Language',heroPill:'Events 2027',heroH:'Technology conferences and meetings for business',heroP:'Pick an event, register in a minute and show your QR code at the entrance. No queues, no extra steps.',heroBtn:'Browse events',
+ st1:'events through March',st2:'cities offline',st3:'with online access',nextS:'Next event with seats',left:(n,m)=>`<b>${n}</b> of ${m} seats left`,reg:'Register',wait:'Join waitlist',sold:'<b>Sold out</b>, you can join the waitlist',
+ evH:'Upcoming events',city:'City',fmtLbl:'Format',typLbl:'Type',empty:'No events match these filters. Try another city or format.',demo:'Demo data: events, dates and figures are examples.',
+ howH:'How to attend',how1:'Choose an event',how1p:'By format, type and city. See at once how many seats are left.',how2:'Register',how2p:'A short form and an SMS code. You can register a colleague too.',how3:'Show your QR code',how3p:'Your ticket arrives by email. We scan the QR at the entrance and hand you a badge right away.',
+ archH:'Past events and recordings',onlyRec:'With recording only',hasRec:'Recording available',photo:'Photo report',
+ back:'← All events',about:'About the event',prog:'Agenda',spk:'Speakers',venue:'Venue',aboutAdd:' For executives and specialists responsible for technology and business growth.',
+ regH:'Registration',regLeft:(n,m)=>`<b>${n}</b> of ${m} seats left. Up to 3 people per company.`,regSold:'<b>Sold out.</b> Leave your details and we will write if a seat opens up.',
+ fn:'First name',ln:'Last name',pos:'Job title',co:'Company',bin:'Company BIN',cityF:'City',em:'Work email',ph:'Phone',sph:'Industry',int:'What interests you',choose:'Choose',binPh:'12 digits',
+ pd:'I agree to the processing of my personal data',mk:'Send me invitations to future events',getCode:'Get SMS code',joinWait:'Join the waitlist',
+ eReq:'Required field',eBin:'BIN must be 12 digits',eEm:'Check the email',ePh:'Use the format +7 7XX XXX XX XX',eSph:'Choose an industry',eInt:'Choose a topic',ePd:'Consent is required',eAll:'Please check the highlighted fields',eLim:'3 people from this company are already registered. That is the limit for this event.',eDup:'This phone number is already registered for this event.',
+ smsH:'Confirm your phone',smsP:p=>`We sent a code to ${p}. Demo code: <b>1234</b>`,smsL:'SMS code',confirm:'Confirm',edit:'Edit details',eCode:'Wrong code. For the demo, enter 1234.',
+ done:'You are registered',doneW:'You are on the waitlist',msgW:e=>`We will email ${e} if a seat opens up.`,msgOn:e=>`The stream link will arrive at ${e} a day before the start.`,msgOff:e=>`We sent your ticket to ${e}. Show the QR code at the entrance.`,ticket:'Ticket',nextH:'What happens next',
+ s3:'3 days before',s3t:'Reminder and agenda',s1:'1 day before',s1off:'Address, parking and QR code',s1on:'Stream link',sIn:'At the entrance',sInT:'QR scan, badge with no queue',sAft:'After',sAftT:'Recording, materials and a demo booking',more:'Register a colleague',qrL:'Ticket QR code',
+ foot:'Business Events, events for corporate clients',q:'Questions:',title:'Events for business',all:'All',allT:'All types',allC:'All cities',
+ M:['January','February','March','April','May','June','July','August','September','October','November','December'],
+ F:{off:'Offline',on:'Online',hyb:'In person and online'},TY:{conf:'Conference',web:'Webinar',bf:'Business breakfast',meet:'Meetup'},C:{ast:'Astana',alm:'Almaty',on:'Online'},
+ SPH:['Finance and banking','Retail','Manufacturing','Logistics','Public sector','IT and telecom','Other'],INT:['Office connectivity and internet','Cloud solutions','Cybersecurity','IoT and monitoring','Video surveillance','Other']}
+};
+const ONL={ru:'Онлайн. Ссылка на трансляцию придёт на почту за день до эфира.',kz:'Онлайн. Трансляция сілтемесі эфирден бір күн бұрын поштаға келеді.',en:'Online. The stream link arrives by email a day before.'};
+const EV=[
+{id:'cyber',type:'conf',format:'off',city:'ast',date:'2027-01-28',time:'10:00–17:00',cap:150,taken:112,
+ title:{ru:'Кибербезопасность для бизнеса 2027',kz:'Бизнеске арналған киберқауіпсіздік 2027',en:'Cybersecurity for Business 2027'},
+ desc:{ru:'Как защитить данные компании и пройти проверки регулятора.',kz:'Компания деректерін қалай қорғау және реттеушінің тексерулерінен өту.',en:'How to protect company data and pass regulator audits.'},
+ place:{ru:'Астана, конгресс-холл, зал А',kz:'Астана, конгресс-холл, А залы',en:'Astana, congress hall, Hall A'},
+ prog:[['10:00',{ru:'Регистрация и кофе',kz:'Тіркеу және кофе',en:'Registration and coffee'}],['10:30',{ru:'Угрозы 2027: что изменилось для компаний',kz:'2027 жылғы қауіптер: компаниялар үшін не өзгерді',en:'Threats in 2027: what changed for companies'}],['12:00',{ru:'Панель: защита данных в банках, ритейле и госсекторе',kz:'Панель: банктерде, ритейлде және мемсекторда деректерді қорғау',en:'Panel: data protection in banking, retail and the public sector'}],['13:30',{ru:'Обед и нетворкинг',kz:'Түскі ас және нетворкинг',en:'Lunch and networking'}],['15:00',{ru:'Демо решений и встречи с экспертами',kz:'Шешімдер демосы және сарапшылармен кездесу',en:'Solution demos and expert meetings'}]],
+ spk:{ru:['Руководитель направления кибербезопасности','Архитектор защищённых сетей','Клиент: кейс внедрения'],kz:['Киберқауіпсіздік бағытының басшысы','Қорғалған желілер сәулетшісі','Клиент: енгізу кейсі'],en:['Head of Cybersecurity','Secure Network Architect','Client: implementation case']}},
+{id:'cloud',type:'web',format:'on',city:'on',date:'2027-02-04',time:'15:00–16:30',cap:500,taken:187,
+ title:{ru:'Облако для бизнеса: с чего начать',kz:'Бизнеске арналған бұлт: неден бастау керек',en:'Cloud for Business: Where to Start'},
+ desc:{ru:'Перенос сервисов в облако без остановки работы.',kz:'Сервистерді жұмысты тоқтатпай бұлтқа көшіру.',en:'Moving services to the cloud without downtime.'},place:ONL,
+ prog:[['15:00',{ru:'Зачем бизнесу облако в 2027',kz:'2027 жылы бизнеске бұлт не үшін керек',en:'Why businesses need the cloud in 2027'}],['15:40',{ru:'Пошаговый план переноса',kz:'Көшірудің қадамдық жоспары',en:'A step-by-step migration plan'}],['16:10',{ru:'Ответы на вопросы',kz:'Сұрақтарға жауаптар',en:'Q&A'}]],
+ spk:{ru:['Архитектор облачных решений','Менеджер по продукту'],kz:['Бұлттық шешімдер сәулетшісі','Өнім менеджері'],en:['Cloud Solutions Architect','Product Manager']}},
+{id:'breakfast',type:'bf',format:'off',city:'alm',date:'2027-02-11',time:'09:00–11:00',cap:40,taken:33,
+ title:{ru:'Бизнес-завтрак с руководством',kz:'Басшылықпен бизнес-таңғы ас',en:'Business Breakfast with Leadership'},
+ desc:{ru:'Камерная встреча с руководством: планы, продукты, ваши вопросы.',kz:'Басшылықпен шағын кездесу: жоспарлар, өнімдер, сіздің сұрақтарыңыз.',en:'An intimate meeting with leadership: plans, products and your questions.'},
+ place:{ru:'Алматы, ресторан, отдельный зал',kz:'Алматы, мейрамхана, жеке зал',en:'Almaty, restaurant, private room'},
+ prog:[['09:00',{ru:'Завтрак и знакомство',kz:'Таңғы ас және танысу',en:'Breakfast and introductions'}],['09:30',{ru:'Планы на 2027 от руководства',kz:'Басшылықтан 2027 жылғы жоспарлар',en:'2027 plans from leadership'}],['10:15',{ru:'Открытый разговор и вопросы',kz:'Ашық әңгіме және сұрақтар',en:'Open conversation and questions'}]],
+ spk:{ru:['Генеральный директор','Директор по корпоративному бизнесу'],kz:['Бас директор','Корпоративтік бизнес жөніндегі директор'],en:['CEO','Director of Corporate Business']}},
+{id:'iot',type:'meet',format:'hyb',city:'alm',date:'2027-02-25',time:'16:00–19:00',cap:120,taken:41,
+ title:{ru:'IoT для производства и логистики',kz:'Өндіріс пен логистикаға арналған IoT',en:'IoT for Manufacturing and Logistics'},
+ desc:{ru:'Датчики, мониторинг транспорта и умный склад на реальных кейсах.',kz:'Датчиктер, көлік мониторингі және ақылды қойма нақты кейстерде.',en:'Sensors, fleet monitoring and smart warehouses in real cases.'},
+ place:{ru:'Алматы, офис, этаж 5. Есть онлайн-трансляция.',kz:'Алматы, кеңсе, 5-қабат. Онлайн-трансляция бар.',en:'Almaty, office, 5th floor. Online stream available.'},
+ prog:[['16:00',{ru:'Сбор гостей',kz:'Қонақтардың жиналуы',en:'Arrival'}],['16:30',{ru:'IoT на складе: кейс клиента',kz:'Қоймадағы IoT: клиент кейсі',en:'IoT in the warehouse: a client case'}],['17:30',{ru:'Мониторинг транспорта',kz:'Көлік мониторингі',en:'Fleet monitoring'}],['18:30',{ru:'Нетворкинг',kz:'Нетворкинг',en:'Networking'}]],
+ spk:{ru:['Эксперт по IoT','Клиент из логистики','Инженер решений'],kz:['IoT сарапшысы','Логистикадағы клиент','Шешімдер инженері'],en:['IoT Expert','Logistics client','Solutions Engineer']}},
+{id:'retail',type:'web',format:'on',city:'on',date:'2027-03-04',time:'11:00–12:00',cap:300,taken:64,
+ title:{ru:'Связь и видеонаблюдение для ритейла',kz:'Ритейлге арналған байланыс және бейнебақылау',en:'Connectivity and Video Surveillance for Retail'},
+ desc:{ru:'Сеть для магазинов, видеоаналитика и единое управление.',kz:'Дүкендерге арналған желі, бейнеталдау және бірыңғай басқару.',en:'Store networks, video analytics and unified management.'},place:ONL,
+ prog:[['11:00',{ru:'Связь для сети магазинов',kz:'Дүкендер желісіне арналған байланыс',en:'Connectivity for store chains'}],['11:30',{ru:'Видеоаналитика: что она даёт',kz:'Бейнеталдау: ол не береді',en:'Video analytics: what it gives you'}],['11:50',{ru:'Вопросы',kz:'Сұрақтар',en:'Questions'}]],
+ spk:{ru:['Руководитель решений для ритейла'],kz:['Ритейлге арналған шешімдер басшысы'],en:['Head of Retail Solutions']}},
+{id:'forum',type:'conf',format:'hyb',city:'ast',date:'2027-03-18',time:'10:00–18:00',cap:400,taken:400,
+ title:{ru:'Цифровой бизнес-форум',kz:'Цифрлық бизнес-форум',en:'Digital Business Forum'},
+ desc:{ru:'Главное событие года: тренды, кейсы клиентов и выставка решений.',kz:'Жылдың басты оқиғасы: трендтер, клиент кейстері және шешімдер көрмесі.',en:'The main event of the year: trends, client cases and a solutions expo.'},
+ place:{ru:'Астана, выставочный центр',kz:'Астана, көрме орталығы',en:'Astana, exhibition center'},
+ prog:[['10:00',{ru:'Открытие форума',kz:'Форумның ашылуы',en:'Opening'}],['11:00',{ru:'Пленарная сессия',kz:'Пленарлық сессия',en:'Plenary session'}],['14:00',{ru:'Три потока докладов',kz:'Баяндамалардың үш ағыны',en:'Three tracks of talks'}],['17:00',{ru:'Выставка решений',kz:'Шешімдер көрмесі',en:'Solutions expo'}]],
+ spk:{ru:['Генеральный директор','Приглашённый эксперт','Клиенты-партнёры'],kz:['Бас директор','Шақырылған сарапшы','Серіктес клиенттер'],en:['CEO','Guest expert','Partner clients']}}
+];
+const PAST=[
+{type:'web',date:'2026-12-10',rec:true,title:{ru:'ИИ в работе компании',kz:'Компания жұмысындағы ЖИ',en:'AI at Work'},desc:{ru:'Как внедрять ИИ-ассистентов без риска для данных.',kz:'ЖИ-ассистенттерді деректерге қауіпсіз енгізу.',en:'Rolling out AI assistants without risking your data.'}},
+{type:'conf',date:'2026-11-17',rec:false,title:{ru:'Связь для филиальной сети',kz:'Филиалдар желісіне арналған байланыс',en:'Connectivity for Branch Networks'},desc:{ru:'Единая сеть для компаний с офисами в разных городах.',kz:'Әр қалада кеңсесі бар компанияларға бірыңғай желі.',en:'One network for companies with offices in several cities.'}},
+{type:'bf',date:'2026-10-22',rec:false,title:{ru:'Бизнес-завтрак в Астане',kz:'Астанадағы бизнес-таңғы ас',en:'Business Breakfast in Astana'},desc:{ru:'Встреча руководства с ключевыми клиентами.',kz:'Басшылықтың негізгі клиенттермен кездесуі.',en:'Leadership meets key clients.'}},
+{type:'web',date:'2026-09-18',rec:true,title:{ru:'Облачное хранение данных',kz:'Деректерді бұлтта сақтау',en:'Cloud Data Storage'},desc:{ru:'Как хранить данные в облаке и соблюдать требования закона.',kz:'Деректерді бұлтта сақтау және заң талаптарын сақтау.',en:'Storing data in the cloud while meeting legal requirements.'}}
+];
+const X={
+ru:{navCal:'Календарь',orgLink:'Как вас видит организатор (демо)',orgNav:'Кабинет организатора (демо)',heroH:'Конференции и встречи о <mark>технологиях</mark> для бизнеса',heroP:'Выберите мероприятие, зарегистрируйтесь за минуту и покажите QR-код на входе. Без очередей и лишних шагов.',heroBtn2:'Открыть календарь',topics:'Темы:',k1:'Афиша',k2:'Даты',k3:'Регистрация',k4:'Архив',howP:'Три шага, без паролей и сложных форм.',
+ calH:'Календарь мероприятий',calP:'Все даты в одном месте. Нажмите на мероприятие, чтобы открыть его и зарегистрироваться.',month:'Месяц',week:'Неделя',calLbl:'Вид календаря',nearest:'К ближайшему',legend:'Форматы',myRegs:'Мои регистрации',noRegs:'Здесь появятся мероприятия, на которые вы зарегистрируетесь.',noWeek:'На этой неделе мероприятий нет',prev:'Назад',nextL:'Вперёд',waitS:'лист ожидания',regd:'зарегистрирован(а)',leftS:n=>`${n} мест`,soldS:'Мест нет',
+ MN:['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'],WD:['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],
+ wk:(a,b,ma,mb)=>ma===mb?`${a}–${b} ${mb}`:`${a} ${ma} – ${b} ${mb}`},
+kz:{navCal:'Күнтізбе',orgLink:'Ұйымдастырушы сізді қалай көреді (демо)',orgNav:'Ұйымдастырушы кабинеті (демо)',heroH:'Бизнеске арналған <mark>технологиялар</mark> туралы конференциялар мен кездесулер',heroBtn2:'Күнтізбені ашу',topics:'Тақырыптар:',k1:'Афиша',k2:'Күндер',k3:'Тіркеу',k4:'Мұрағат',howP:'Үш қадам, құпиясөзсіз және күрделі формасыз.',
+ calH:'Іс-шаралар күнтізбесі',calP:'Барлық күндер бір жерде. Ашу және тіркелу үшін іс-шараны басыңыз.',month:'Ай',week:'Апта',calLbl:'Күнтізбе көрінісі',nearest:'Ең жақынына',legend:'Форматтар',myRegs:'Менің тіркелулерім',noRegs:'Тіркелген іс-шараларыңыз осында шығады.',noWeek:'Бұл аптада іс-шара жоқ',prev:'Артқа',nextL:'Алға',waitS:'күту тізімі',regd:'тіркелді',leftS:n=>`${n} орын`,soldS:'Орын жоқ',
+ MN:['Қаңтар','Ақпан','Наурыз','Сәуір','Мамыр','Маусым','Шілде','Тамыз','Қыркүйек','Қазан','Қараша','Желтоқсан'],WD:['Дс','Сс','Ср','Бс','Жм','Сб','Жс'],
+ wk:(a,b,ma,mb)=>ma===mb?`${a}–${b} ${mb}`:`${a} ${ma} – ${b} ${mb}`},
+en:{navCal:'Calendar',orgLink:'How the organizer sees you (demo)',orgNav:'Organizer view (demo)',heroH:'Technology <mark>conferences</mark> and meetings for business',heroBtn2:'Open calendar',topics:'Topics:',k1:'What’s on',k2:'Dates',k3:'Registration',k4:'Archive',howP:'Three steps, no passwords or long forms.',
+ calH:'Event calendar',calP:'All dates in one place. Click an event to open it and register.',month:'Month',week:'Week',calLbl:'Calendar view',nearest:'Go to next',legend:'Formats',myRegs:'My registrations',noRegs:'Events you register for will appear here.',noWeek:'No events this week',prev:'Previous',nextL:'Next',waitS:'waitlist',regd:'registered',leftS:n=>`${n} seats left`,soldS:'Sold out',
+ MN:['January','February','March','April','May','June','July','August','September','October','November','December'],WD:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+ wk:(a,b,ma,mb)=>ma===mb?`${ma} ${a}–${b}`:`${ma} ${a} – ${mb} ${b}`}
+};
+for(const l in X)Object.assign(T[l],X[l]);
+EV.unshift(
+{id:'smb',type:'web',format:'on',city:'on',date:'2027-01-21',time:'11:00–12:00',cap:300,taken:96,
+ title:{ru:'Цифровые инструменты для малого бизнеса',kz:'Шағын бизнеске арналған цифрлық құралдар',en:'Digital Tools for Small Business'},
+ desc:{ru:'Онлайн-касса, связь и облачная АТС: что подключить в первую очередь.',kz:'Онлайн-касса, байланыс және бұлттық АТС: алдымен нені қосу керек.',en:'Online checkout, connectivity and cloud PBX: what to set up first.'},place:ONL,
+ prog:[['11:00',{ru:'Что нужно малому бизнесу в 2027',kz:'2027 жылы шағын бизнеске не керек',en:'What small businesses need in 2027'}],['11:35',{ru:'Облачная АТС на примере клиента',kz:'Клиент мысалында бұлттық АТС',en:'Cloud PBX: a client example'}],['11:50',{ru:'Вопросы',kz:'Сұрақтар',en:'Questions'}]],
+ spk:{ru:['Менеджер по малому бизнесу'],kz:['Шағын бизнес жөніндегі менеджер'],en:['Small Business Manager']}},
+{id:'ai',type:'meet',format:'off',city:'ast',date:'2027-01-27',time:'17:00–19:30',cap:60,taken:21,
+ title:{ru:'Митап: ИИ-ассистенты в продажах',kz:'Митап: сатудағы ЖИ-ассистенттер',en:'Meetup: AI Assistants in Sales'},
+ desc:{ru:'Как команды продаж используют ИИ: живые примеры и разбор ошибок.',kz:'Сату командалары ЖИ-ді қалай пайдаланады: нақты мысалдар және қателерді талдау.',en:'How sales teams use AI: real examples and common mistakes.'},
+ place:{ru:'Астана, коворкинг, зал на 60 мест',kz:'Астана, коворкинг, 60 орындық зал',en:'Astana, coworking space, 60-seat room'},
+ prog:[['17:00',{ru:'Сбор гостей',kz:'Қонақтардың жиналуы',en:'Arrival'}],['17:30',{ru:'Три кейса внедрения',kz:'Енгізудің үш кейсі',en:'Three implementation cases'}],['18:45',{ru:'Нетворкинг',kz:'Нетворкинг',en:'Networking'}]],
+ spk:{ru:['Руководитель отдела продаж','Эксперт по ИИ'],kz:['Сату бөлімінің басшысы','ЖИ сарапшысы'],en:['Head of Sales','AI Expert']}});
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={lang:'ru',fFormat:'all',fType:'all',fCity:'all',onlyRec:false,step:'form',regs:[],form:{},ticket:null,code:'',cal:{mode:'month',y:2027,m:0,sel:'2027-01-28'},adm:{ev:'cyber',sel:null,came:{},leads:{}}};
+const t=()=>T[S.lang],L=o=>o[S.lang];
+const dd=d=>{const [y,m,x]=d.split('-').map(Number);return {day:x,mon:t().M[m-1],year:y,m:m-1}};
+const left=e=>Math.max(0,e.cap-e.taken-S.regs.filter(r=>r.ev===e.id&&!r.wait&&!r.cancel&&!r.inv).length);
+const where=e=>e.city==='on'?t().F.on:`${t().F[e.format]}, ${t().C[e.city]}`;
+const pad=n=>String(n).padStart(2,'0');
+const ds=(y,m,d)=>`${y}-${pad(m+1)}-${pad(d)}`;
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(Date.UTC(y,m-1,d))};
+const fd=x=>ds(x.getUTCFullYear(),x.getUTCMonth(),x.getUTCDate());
+const addD=(s,n)=>{const x=pd(s);x.setUTCDate(x.getUTCDate()+n);return fd(x)};
+const dow=s=>(pd(s).getUTCDay()+6)%7;
+const hm=x=>{const[a,b]=x.split(':').map(Number);return a+b/60};
+const setYM=s=>{const[y,m]=s.split('-').map(Number);S.cal.y=y;S.cal.m=m-1};
+
+const Y={
+ru:{TYh:'Business Hub',kar:'Караганда',hubNote:'В регионах проходит Business Hub. Продуктовые мероприятия и вебинары идут в Алматы, Астане и онлайн.',
+ matchH:'Подобрать под себя',matchP:'Три вопроса, и мы покажем, что подходит именно вам',mRole:'Кто вы',mTopic:'Что интересно',mCity:'Где удобно',any:'Не важно',reset:'Сбросить',
+ ROLES:{ceo:'Руководитель',it:'IT-директор',sec:'Безопасность',smb:'Малый и средний бизнес',gov:'Госсектор'},TOPS:{cloud:'Облако',sec:'Кибербезопасность',iot:'IoT',digital:'Цифровизация',conn:'Связь'},
+ fit:n=>`Подходит вам ${n}%`,whyT:x=>`тема «${x}»`,whyR:x=>`для роли «${x}»`,
+ invite:'Запросить приглашение',inviteC:'По приглашению',
+ subH:'Персональные анонсы',subP:'Пришлём приглашения только по выбранной теме и городу.',subEm:'Рабочий email',subBtn:'Подписаться',subDone:(e,x)=>`Готово. Анонсы по теме «${x}» придут на ${e}.`,subAll:'Все темы',
+ ST:{open:'Регистрация открыта',closed:'Регистрация закрыта',live:'Идёт сейчас',done:'Мероприятие завершено'},demoSt:'Демо: переключить статус',until:'До начала',dU:'дн',hU:'ч',
+ ctaLive:'Задать вопрос спикеру',ctaDone:'Смотреть материалы',
+ waitH:'Лист ожидания',waitP:'Мест нет. Оставьте email, и мы напишем, если место освободится.',waitBtn:'Встать в лист ожидания',waitDone:e=>`Вы в листе ожидания. Напишем на ${e}, если место освободится.`,
+ liveP:'Мероприятие идёт сейчас, регистрация закрыта. Задайте вопрос спикеру с телефона.',
+ matH:'Материалы',matP:'Запись, презентации и фото появятся здесь на следующий день после мероприятия.',matRec:'Запись трансляции',matPres:'Презентации спикеров',matPh:'Фото',matAns:'Ответы на вопросы из регистрации',soon:'Демо: здесь будет ссылка',
+ svH:'Короткий отзыв',svRate:'Оценка от 1 до 5',svUse:'Что было полезнее всего?',svYes:'Хотите обсудить решение для своей компании?',yes:'Да, свяжитесь со мной',no:'Нет, спасибо',svBtn:'Отправить отзыв',svThanks:'Спасибо за отзыв!',svLead:'Менеджер свяжется с вами в течение 2 рабочих дней.',eRate:'Поставьте оценку',
+ corp:'Корпоративный email',binOpt:'БИН компании (если знаете)',ePers:'Это личная почта. Лучше рабочая, чтобы мы узнали вашу компанию.',
+ qH:'Что хотите узнать о продукте?',qOpt:'Необязательно',TOP:['Стоимость','Сроки внедрения','Безопасность данных','Хранение данных в РК','Интеграция с 1С','Кейсы в отрасли'],qOwn:'Свой вопрос',qTo:'Кому адресован вопрос',toSpk:'Спикерам',toMgr:'Лично менеджеру',
+ hubH:'Какие продукты интересны? До трёх',PRODS:['Облачные сервисы','Кибербезопасность','IoT и видеоаналитика','Облачная АТС','Мобильная связь для бизнеса','Интернет и Wi-Fi','Реклама и аналитика','Решения для МСБ'],eHub:'Выберите от 1 до 3 продуктов',
+ eDupEm:'С этим email уже есть регистрация на это мероприятие.',eLim2:'От этой компании уже зарегистрированы 3 участника. Это максимум для мероприятия.',
+ doneH:'Заявка принята',addCal:'Добавить в календарь',route:'Построить маршрут',entry:'На входе покажите QR-код или назовите фамилию',yourQ:'Ваш вопрос',qNote:'Спикеры разберут частые вопросы на сцене, на остальные ответим в письме после.',mgrNote:'Вопрос передан менеджеру, он свяжется с вами до мероприятия.',hubRoute:'Ваш маршрут по стендам',stand:n=>`Стенд ${n}`,hubNote2:'У стендов вас будут ждать эксперты.',
+ n0:'Сейчас',n0t:'Письмо с деталями и ссылкой на отмену',n1:'За 1 день',n1t:'Напоминание: адрес, схема проезда, программа',n1o:'Напоминание и ссылка на трансляцию',n2:'За 2 часа',n2t:'SMS-напоминание',nIn:'На входе',nInT:'QR-код или фамилия',nAf:'После',nAfT:'Материалы и короткий отзыв',
+ cancel:'Не смогу прийти',cancelH:'Отменить участие?',reasonL:'Причина (по желанию)',REASONS:['Изменились планы','Пойдёт коллега','Не подходит время','Другое'],cancelOk:'Да, отменить',keep:'Нет, я приду',cancelled:'Участие отменено.',cancelW:'Место передано первому из листа ожидания.',cancelF:'Место снова доступно для регистрации.',reReg:'Зарегистрироваться снова',
+ invH:'Запрос приглашения',invP:'Закрытое мероприятие. Оставьте данные, и менеджер пришлёт приглашение.',invBtn:'Отправить запрос',invDone:'Запрос отправлен',invMsg:e=>`Менеджер проверит заявку и пришлёт приглашение на ${e}.`,
+ lvNow:'Сейчас на сцене',lvNext:'Дальше',lvAsk:'Задать вопрос',lvHall:'Вопросы зала',lvTo:'Кому вопрос',lvSpk:'Спикеру на сцене',lvOrg:'Организаторам',lvProd:'Про продукт',lvProdN:'Вопрос уйдёт менеджеру вместе с вашим контактом, анонимно нельзя.',lvAnon:'Задать анонимно',lvTxt:'Ваш вопрос',lvSend:'Отправить',lvSent:'Вопрос отправлен',lvAuto:'Автоответ',
+ AUTO:'Wi-Fi: BusinessEvents, пароль event2027. Презентации придут в письме после мероприятия. Парковка бесплатная у входа.',lvAs:n=>`Вы вошли по ссылке из письма: ${n}`,lvGuest:'Вы вошли как гость',lvMine:'Ваши вопросы',
+ QST:{new:'Новый',screen:'На экране',done:'Отвечен',auto:'Автоответ',lead:'Передан менеджеру',hidden:'Скрыт'},lvEmpty:'Пока вопросов нет',lvBack:'← К мероприятию',lvLike:'Поддержать',eTxt:'Напишите вопрос'},
+kz:{TYh:'Business Hub',kar:'Қарағанды',hubNote:'Өңірлерде Business Hub өтеді. Өнім іс-шаралары мен вебинарлар Алматыда, Астанада және онлайн өтеді.',
+ matchH:'Өзіме лайықтысын таңдау',matchP:'Үш сұрақ, және сізге не сәйкес келетінін көрсетеміз',mRole:'Сіз кімсіз',mTopic:'Не қызықтырады',mCity:'Қай жер ыңғайлы',any:'Маңызды емес',reset:'Тазарту',
+ ROLES:{ceo:'Басшы',it:'IT-директор',sec:'Қауіпсіздік',smb:'Шағын және орта бизнес',gov:'Мемлекеттік сектор'},TOPS:{cloud:'Бұлт',sec:'Киберқауіпсіздік',iot:'IoT',digital:'Цифрландыру',conn:'Байланыс'},
+ fit:n=>`Сізге ${n}% сәйкес`,whyT:x=>`тақырып «${x}»`,whyR:x=>`«${x}» рөлі үшін`,
+ invite:'Шақыру сұрау',inviteC:'Шақыру бойынша',
+ subH:'Жеке хабарландырулар',subP:'Шақыруларды тек таңдалған тақырып пен қала бойынша жібереміз.',subEm:'Жұмыс email-ы',subBtn:'Жазылу',subDone:(e,x)=>`Дайын. «${x}» тақырыбы бойынша хабарландырулар ${e} поштасына келеді.`,subAll:'Барлық тақырыптар',
+ ST:{open:'Тіркеу ашық',closed:'Тіркеу жабық',live:'Дәл қазір өтуде',done:'Іс-шара аяқталды'},demoSt:'Демо: мәртебені ауыстыру',until:'Басталуына дейін',dU:'күн',hU:'сағ',
+ ctaLive:'Спикерге сұрақ қою',ctaDone:'Материалдарды көру',
+ waitH:'Күту тізімі',waitP:'Орын жоқ. Email қалдырыңыз, орын босаса, хабарлаймыз.',waitBtn:'Күту тізіміне жазылу',waitDone:e=>`Сіз күту тізіміндесіз. Орын босаса, ${e} поштасына жазамыз.`,
+ liveP:'Іс-шара дәл қазір өтуде, тіркеу жабық. Спикерге телефоннан сұрақ қойыңыз.',
+ matH:'Материалдар',matP:'Жазба, презентациялар мен фотолар іс-шарадан кейінгі күні осында шығады.',matRec:'Трансляция жазбасы',matPres:'Спикерлердің презентациялары',matPh:'Фото',matAns:'Тіркеудегі сұрақтарға жауаптар',soon:'Демо: мұнда сілтеме болады',
+ svH:'Қысқа пікір',svRate:'1-ден 5-ке дейін баға',svUse:'Не ең пайдалы болды?',svYes:'Компанияңызға арналған шешімді талқылағыңыз келе ме?',yes:'Иә, менімен байланысыңыз',no:'Жоқ, рахмет',svBtn:'Пікір жіберу',svThanks:'Пікіріңізге рахмет!',svLead:'Менеджер 2 жұмыс күні ішінде сізбен байланысады.',eRate:'Баға қойыңыз',
+ corp:'Корпоративтік email',binOpt:'Компанияның БСН (білсеңіз)',ePers:'Бұл жеке пошта. Компанияңызды тану үшін жұмыс поштасы жақсырақ.',
+ qH:'Өнім туралы не білгіңіз келеді?',qOpt:'Міндетті емес',TOP:['Құны','Енгізу мерзімі','Деректер қауіпсіздігі','Деректерді ҚР-да сақтау','1С-пен интеграция','Саладағы кейстер'],qOwn:'Өз сұрағыңыз',qTo:'Сұрақ кімге арналған',toSpk:'Спикерлерге',toMgr:'Жеке менеджерге',
+ hubH:'Қандай өнімдер қызықты? Үшеуге дейін',PRODS:['Бұлттық сервистер','Киберқауіпсіздік','IoT және бейнеталдау','Бұлттық АТС','Бизнеске арналған мобильді байланыс','Интернет және Wi-Fi','Жарнама және аналитика','ШОБ-қа арналған шешімдер'],eHub:'1-ден 3-ке дейін өнім таңдаңыз',
+ eDupEm:'Бұл email-мен осы іс-шараға тіркеу бар.',eLim2:'Бұл компаниядан 3 қатысушы тіркелген. Бұл іс-шара үшін ең көбі осы.',
+ doneH:'Өтінім қабылданды',addCal:'Күнтізбеге қосу',route:'Маршрут құру',entry:'Кіреберісте QR-кодты көрсетіңіз немесе тегіңізді айтыңыз',yourQ:'Сіздің сұрағыңыз',qNote:'Жиі қойылатын сұрақтарды спикерлер сахнада талдайды, қалғанына кейін хатпен жауап береміз.',mgrNote:'Сұрақ менеджерге жіберілді, ол іс-шараға дейін сізбен байланысады.',hubRoute:'Стендтер бойынша маршрутыңыз',stand:n=>`${n}-стенд`,hubNote2:'Стендтерде сарапшылар күтеді.',
+ n0:'Қазір',n0t:'Толық ақпарат пен бас тарту сілтемесі бар хат',n1:'1 күн бұрын',n1t:'Еске салу: мекенжай, жол сызбасы, бағдарлама',n1o:'Еске салу және трансляция сілтемесі',n2:'2 сағат бұрын',n2t:'SMS арқылы еске салу',nIn:'Кіреберісте',nInT:'QR-код немесе тегіңіз',nAf:'Кейін',nAfT:'Материалдар және қысқа пікір',
+ cancel:'Келе алмаймын',cancelH:'Қатысудан бас тарту керек пе?',reasonL:'Себебі (қаласаңыз)',REASONS:['Жоспар өзгерді','Әріптесім барады','Уақыты сәйкес емес','Басқа'],cancelOk:'Иә, бас тарту',keep:'Жоқ, барамын',cancelled:'Қатысу тоқтатылды.',cancelW:'Орын күту тізіміндегі бірінші адамға берілді.',cancelF:'Орын тіркеу үшін қайта қолжетімді.',reReg:'Қайта тіркелу',
+ invH:'Шақыру сұрау',invP:'Жабық іс-шара. Деректеріңізді қалдырыңыз, менеджер шақыру жібереді.',invBtn:'Сұрау жіберу',invDone:'Сұрау жіберілді',invMsg:e=>`Менеджер өтінімді тексеріп, шақыруды ${e} поштасына жібереді.`,
+ lvNow:'Қазір сахнада',lvNext:'Келесі',lvAsk:'Сұрақ қою',lvHall:'Залдың сұрақтары',lvTo:'Сұрақ кімге',lvSpk:'Сахнадағы спикерге',lvOrg:'Ұйымдастырушыларға',lvProd:'Өнім туралы',lvProdN:'Сұрақ байланыс деректеріңізбен бірге менеджерге жіберіледі, жасырын қоюға болмайды.',lvAnon:'Жасырын қою',lvTxt:'Сіздің сұрағыңыз',lvSend:'Жіберу',lvSent:'Сұрақ жіберілді',lvAuto:'Автожауап',
+ AUTO:'Wi-Fi: BusinessEvents, құпиясөз event2027. Презентациялар іс-шарадан кейін хатпен келеді. Тұрақ кіреберісте тегін.',lvAs:n=>`Сіз хаттағы сілтеме арқылы кірдіңіз: ${n}`,lvGuest:'Сіз қонақ ретінде кірдіңіз',lvMine:'Сіздің сұрақтарыңыз',
+ QST:{new:'Жаңа',screen:'Экранда',done:'Жауап берілді',auto:'Автожауап',lead:'Менеджерге берілді',hidden:'Жасырылды'},lvEmpty:'Әзірге сұрақ жоқ',lvBack:'← Іс-шараға',lvLike:'Қолдау',eTxt:'Сұрағыңызды жазыңыз'},
+en:{TYh:'Business Hub',kar:'Karaganda',hubNote:'In the regions we hold Business Hub. Product events and webinars take place in Almaty, Astana and online.',
+ matchH:'Find events for me',matchP:'Three questions, and we will show what fits you',mRole:'Who you are',mTopic:'What interests you',mCity:'Where',any:'Any',reset:'Reset',
+ ROLES:{ceo:'Executive',it:'IT director',sec:'Security',smb:'Small and medium business',gov:'Public sector'},TOPS:{cloud:'Cloud',sec:'Cybersecurity',iot:'IoT',digital:'Digitalization',conn:'Connectivity'},
+ fit:n=>`${n}% match`,whyT:x=>`topic “${x}”`,whyR:x=>`for “${x}”`,
+ invite:'Request an invitation',inviteC:'By invitation',
+ subH:'Personal announcements',subP:'We will send invitations only for the topic and city you choose.',subEm:'Work email',subBtn:'Subscribe',subDone:(e,x)=>`Done. Announcements on “${x}” will go to ${e}.`,subAll:'All topics',
+ ST:{open:'Registration open',closed:'Registration closed',live:'Happening now',done:'Event finished'},demoSt:'Demo: switch status',until:'Starts in',dU:'d',hU:'h',
+ ctaLive:'Ask the speaker',ctaDone:'View materials',
+ waitH:'Waitlist',waitP:'Sold out. Leave your email and we will write if a seat opens up.',waitBtn:'Join the waitlist',waitDone:e=>`You are on the waitlist. We will email ${e} if a seat opens up.`,
+ liveP:'The event is happening now and registration is closed. Ask the speaker from your phone.',
+ matH:'Materials',matP:'The recording, slides and photos will appear here the day after the event.',matRec:'Stream recording',matPres:'Speaker slides',matPh:'Photos',matAns:'Answers to registration questions',soon:'Demo: the link will be here',
+ svH:'Quick feedback',svRate:'Rating from 1 to 5',svUse:'What was most useful?',svYes:'Would you like to discuss a solution for your company?',yes:'Yes, contact me',no:'No, thanks',svBtn:'Send feedback',svThanks:'Thank you for your feedback!',svLead:'A manager will contact you within 2 business days.',eRate:'Choose a rating',
+ corp:'Work email',binOpt:'Company BIN (if you know it)',ePers:'This is a personal email. A work email helps us recognize your company.',
+ qH:'What would you like to know about the product?',qOpt:'Optional',TOP:['Pricing','Implementation time','Data security','Data storage in Kazakhstan','1C integration','Industry cases'],qOwn:'Your question',qTo:'Who is the question for',toSpk:'Speakers',toMgr:'A manager personally',
+ hubH:'Which products interest you? Up to three',PRODS:['Cloud services','Cybersecurity','IoT and video analytics','Cloud PBX','Mobile for business','Internet and Wi-Fi','Advertising and analytics','SME solutions'],eHub:'Choose 1 to 3 products',
+ eDupEm:'This email is already registered for this event.',eLim2:'3 people from this company are already registered. That is the limit for this event.',
+ doneH:'Registration received',addCal:'Add to calendar',route:'Get directions',entry:'At the entrance show the QR code or give your last name',yourQ:'Your question',qNote:'Speakers will cover popular questions on stage, the rest will be answered by email afterwards.',mgrNote:'Your question went to a manager, who will contact you before the event.',hubRoute:'Your route around the stands',stand:n=>`Stand ${n}`,hubNote2:'Experts will be waiting at the stands.',
+ n0:'Now',n0t:'Email with details and a cancellation link',n1:'1 day before',n1t:'Reminder: address, directions, agenda',n1o:'Reminder and stream link',n2:'2 hours before',n2t:'SMS reminder',nIn:'At the entrance',nInT:'QR code or last name',nAf:'After',nAfT:'Materials and quick feedback',
+ cancel:'I can’t come',cancelH:'Cancel your attendance?',reasonL:'Reason (optional)',REASONS:['Plans changed','A colleague will go','Time doesn’t work','Other'],cancelOk:'Yes, cancel',keep:'No, I’ll come',cancelled:'Attendance cancelled.',cancelW:'Your seat went to the first person on the waitlist.',cancelF:'The seat is available for registration again.',reReg:'Register again',
+ invH:'Request an invitation',invP:'This is a closed event. Leave your details and a manager will send an invitation.',invBtn:'Send request',invDone:'Request sent',invMsg:e=>`A manager will review it and send an invitation to ${e}.`,
+ lvNow:'On stage now',lvNext:'Next',lvAsk:'Ask a question',lvHall:'Audience questions',lvTo:'Who is it for',lvSpk:'Speaker on stage',lvOrg:'Organizers',lvProd:'About the product',lvProdN:'The question goes to a manager with your contact details, so it can’t be anonymous.',lvAnon:'Ask anonymously',lvTxt:'Your question',lvSend:'Send',lvSent:'Question sent',lvAuto:'Auto-reply',
+ AUTO:'Wi-Fi: BusinessEvents, password event2027. Slides will be emailed after the event. Free parking at the entrance.',lvAs:n=>`Signed in from your email link: ${n}`,lvGuest:'You are signed in as a guest',lvMine:'Your questions',
+ QST:{new:'New',screen:'On screen',done:'Answered',auto:'Auto-reply',lead:'Sent to a manager',hidden:'Hidden'},lvEmpty:'No questions yet',lvBack:'← Back to the event',lvLike:'Upvote',eTxt:'Write your question'}
+};
+for(const l in Y){Object.assign(T[l],Y[l]);T[l].TY.hub=Y[l].TYh;T[l].C.kar=Y[l].kar}
+const TAG={smb:[['digital','conn'],['smb']],ai:[['digital'],['ceo','it']],cyber:[['sec'],['it','sec','ceo','gov']],cloud:[['cloud'],['it','smb']],breakfast:[['digital','conn'],['ceo']],iot:[['iot','digital'],['it','ceo']],retail:[['conn','iot'],['smb','ceo']],forum:[['digital','cloud','sec'],['ceo','it','sec','gov','smb']],hub:[['cloud','sec','iot','conn'],['ceo','it','smb','gov','sec']]};
+EV.push({id:'hub',kind:'hub',type:'hub',format:'off',city:'kar',date:'2027-02-18',time:'11:00–16:00',cap:200,taken:74,
+ title:{ru:'Business Hub в Караганде',kz:'Қарағандыдағы Business Hub',en:'Business Hub in Karaganda'},
+ desc:{ru:'Стенды с продуктами для бизнеса: подходите к тем, что интересны, эксперты всё покажут.',kz:'Бизнеске арналған өнімдер стендтері: қызықтыларына келіңіз, сарапшылар бәрін көрсетеді.',en:'Stands with business products: visit the ones you like and experts will show you everything.'},
+ place:{ru:'Караганда, бизнес-центр, выставочный зал',kz:'Қарағанды, бизнес-орталық, көрме залы',en:'Karaganda, business center, exhibition hall'},
+ prog:[['11:00',{ru:'Открытие и кофе',kz:'Ашылу және кофе',en:'Opening and coffee'}],['11:30',{ru:'Стенды продуктов',kz:'Өнім стендтері',en:'Product stands'}],['14:00',{ru:'Короткие демо у стендов',kz:'Стендтердегі қысқа демолар',en:'Short demos at the stands'}],['15:30',{ru:'Нетворкинг',kz:'Нетворкинг',en:'Networking'}]],
+ spk:{ru:['Продакт-менеджеры','Эксперты по решениям'],kz:['Өнім менеджерлері','Шешімдер сарапшылары'],en:['Product managers','Solution experts']}});
+EV.forEach(e=>{e.kind=e.kind||'prod';e.tags=(TAG[e.id]||[[],[]])[0];e.roles=(TAG[e.id]||[[],[]])[1]});
+EV.find(e=>e.id==='breakfast').invite=true;
+EV.sort((a,b)=>a.date<b.date?-1:1);
+const PERS=/@(gmail|mail|inbox|bk|list|yandex|ya|icloud|outlook|hotmail)\./i;
+const est=e=>S.est[e.id]||(left(e)===0&&!e.invite?'closed':'open');
+const act=r=>!r.wait&&!r.cancel&&!r.inv;
+const myReg=id=>[...S.regs].reverse().find(r=>r.ev===id&&!r.cancel);
+const coKey=v=>(v.bin||'').trim()||(!PERS.test(v.em||'')?(v.em||'').split('@')[1]||'':'');
+const startTs=e=>{const[h,m]=e.time.split('–')[0].split(':').map(Number);const[y,mo,d]=e.date.split('-').map(Number);return Date.UTC(y,mo-1,d,h-5,m)};
+
+function statics(){const k=t();document.documentElement.lang=S.lang==='kz'?'kk':S.lang;document.title=k.title;
+ document.querySelectorAll('[data-t]').forEach(el=>{const v=k[el.dataset.t];if(typeof v==='string')el.textContent=v});
+ document.querySelectorAll('[data-h]').forEach(el=>{el.innerHTML=k[el.dataset.h]});
+ $('nav').setAttribute('aria-label',k.navLbl);$('langs').setAttribute('aria-label',k.langLbl);$('fFormat').setAttribute('aria-label',k.fmtLbl);$('fType').setAttribute('aria-label',k.typLbl);$('calMode').setAttribute('aria-label',k.calLbl);
+ document.querySelectorAll('#langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===S.lang))}
+function stats(){const k=t(),c=new Set(EV.filter(e=>e.city!=='on').map(e=>e.city)).size;
+ $('stats').innerHTML=`<div><b>${EV.length}</b><span>${k.st1}</span></div><div><b>${c}</b><span>${k.st2}</span></div><div><b>${EV.filter(e=>e.format!=='off').length}</b><span>${k.st3}</span></div>`;
+ const n=EV.find(e=>est(e)==='open'&&!e.invite)||EV[0],d=dd(n.date);
+ $('nextEvent').innerHTML=`<small>${k.nextS}</small><h3>${esc(L(n.title))}</h3><div class="meta"><span>${d.day} ${d.mon}, ${esc(n.time)}</span><span>${esc(where(n))}</span></div><div class="bar" aria-hidden="true"><i style="width:${Math.round((n.cap-left(n))/n.cap*100)}%"></i></div><div class="row"><span>${k.left(left(n),n.cap)}</span><a class="btn dk" href="#event-${n.id}">${k.reg}</a></div>`}
+function seg(id,opts,key){$(id).innerHTML=opts.map(([v,l])=>`<button type="button" aria-pressed="${S[key]===v}" data-v="${v}">${esc(l)}</button>`).join('')}
+function filters(){const k=t();
+ seg('fFormat',[['all',k.all],...Object.entries(k.F)],'fFormat');
+ seg('fType',[['all',k.allT],...[...new Set(EV.map(e=>e.type))].map(x=>[x,k.TY[x]])],'fType');
+ const cs=['all',...new Set(EV.map(e=>e.city))];
+ $('fCity').innerHTML=cs.map(c=>`<option value="${c}" ${S.fCity===c?'selected':''}>${esc(c==='all'?k.allC:k.C[c])} (${c==='all'?EV.length:EV.filter(e=>e.city===c).length})</option>`).join('');
+ const m=S.match,sel=(id,lbl,opts,v)=>`<label><span>${lbl}</span><select id="${id}"><option value="">${k.any}</option>${opts.map(([a,b])=>`<option value="${a}" ${v===a?'selected':''}>${esc(b)}</option>`).join('')}</select></label>`;
+ $('match').innerHTML=`<div class="mh"><h3>${k.matchH}</h3><p>${k.matchP}</p></div>${sel('mRole',k.mRole,Object.entries(k.ROLES),m.role)}${sel('mTopic',k.mTopic,Object.entries(k.TOPS),m.topic)}${sel('mCity',k.mCity,['alm','ast','on','kar'].map(c=>[c,k.C[c]]),m.city)}${m.role||m.topic||m.city?`<button type="button" class="link" id="mReset">${k.reset}</button>`:''}`}
+function fit(e){const m=S.match,k=t();if(!m.role&&!m.topic&&!m.city)return null;let s=0,w=[];
+ if(!m.topic||e.tags.includes(m.topic)){s+=40;if(m.topic)w.push(k.whyT(k.TOPS[m.topic]))}else if(e.tags.length)s+=10;
+ if(!m.role||e.roles.includes(m.role)){s+=35;if(m.role)w.push(k.whyR(k.ROLES[m.role]))}
+ if(!m.city||e.city===m.city||e.city==='on')s+=25;
+ return {s,w:w.join(', ')}}
+function list(){const k=t();
+ let r=EV.filter(e=>(S.fFormat==='all'||e.format===S.fFormat)&&(S.fType==='all'||e.type===S.fType)&&(S.fCity==='all'||e.city===S.fCity));
+ if(S.match.city==='kar'||S.fCity==='kar'){$('hubNote').hidden=false;$('hubNote').textContent=k.hubNote}else $('hubNote').hidden=true;
+ if(S.match.city&&['kar'].includes(S.match.city))r=r.filter(e=>e.kind==='hub');
+ const F2=r.map(e=>[e,fit(e)]);if(F2.some(x=>x[1]))F2.sort((a,b)=>b[1].s-a[1].s);
+ $('list').innerHTML=F2.length?F2.map(([e,f])=>{const d=dd(e.date),l=left(e),p=Math.round((e.cap-l)/e.cap*100),st=est(e);
+  const btn=e.invite?[k.invite,'']:st==='closed'?[k.wait,' ghost']:st==='live'?[k.ctaLive,' dk']:st==='done'?[k.ctaDone,' ghost']:[k.reg,''];
+  return `<article class="card ev"><div class="ev-top f-${e.format}"><div class="dt"><b>${d.day}</b><span>${d.mon} ${d.year}</span></div><div class="tg2"><span class="chipw y">${esc(k.TY[e.type])}</span><span class="chipw">${esc(k.F[e.format])}</span>${e.invite?`<span class="chipw">${k.inviteC}</span>`:''}${st==='live'||st==='done'?`<span class="chipw">${k.ST[st]}</span>`:''}</div></div>
+  <div class="ev-b">${f&&f.s>=60?`<div class="fit">${k.fit(f.s)}${f.w?`<small>${esc(f.w)}</small>`:''}</div>`:''}<div class="meta">${esc(e.time)}, ${esc(e.city==='on'?k.F.on:k.C[e.city])}</div>
+  <h3><a href="#event-${e.id}">${esc(L(e.title))}</a></h3><p>${esc(L(e.desc))}</p>
+  <div class="bar" aria-hidden="true"><i style="width:${p}%"></i></div>
+  <div class="seats">${l?k.left(l,e.cap):k.sold}</div>
+  <a class="btn${btn[1]}" href="#${st==='live'?'live':'event'}-${e.id}">${btn[0]}</a></div></article>`}).join(''):`<div class="empty card">${k.empty}</div>`;
+ subBox()}
+function subBox(){const k=t(),s=S.sub;
+ $('subBox').innerHTML=s?`<div class="mh"><h3>${k.subH}</h3><p class="okm" role="status">${esc(k.subDone(s.em,s.tp?k.TOPS[s.tp]:k.subAll))}</p></div>`:`<div class="mh"><h3>${k.subH}</h3><p>${k.subP}</p></div><form id="subF" novalidate class="subf"><label class="vh" for="subEm">${k.subEm}</label><input id="subEm" type="email" placeholder="${k.subEm}" autocomplete="email"><label class="vh" for="subTp">${k.mTopic}</label><select id="subTp"><option value="">${k.subAll}</option>${Object.entries(k.TOPS).map(([a,b])=>`<option value="${a}">${b}</option>`).join('')}</select><button class="btn dk">${k.subBtn}</button></form>`}
+function arch(){const k=t(),r=PAST.filter(p=>!S.onlyRec||p.rec);$('onlyRec').checked=S.onlyRec;
+ $('arch').innerHTML=r.map(p=>{const d=dd(p.date);return `<div class="card"><span class="seats">${d.day} ${d.mon} ${d.year}, ${esc(k.TY[p.type])}</span><h3 style="margin-top:8px">${esc(L(p.title))}</h3><p>${esc(L(p.desc))}</p><span class="rec${p.rec?' y':''}">${p.rec?'▶ '+k.hasRec:k.photo}</span></div>`}).join('')}
+
+const F=[['fn','text','given-name'],['ln','text','family-name'],['co','text','organization'],['pos','text','organization-title'],['em','email','email'],['ph','tel','tel'],['bin','text','off']];
+function cur(){return EV.find(e=>'#event-'+e.id===location.hash)}
+function readForm(){const o={};F.forEach(([x])=>{const el=$('r-'+x);if(el)o[x]=el.value});['pd','mk'].forEach(x=>{const el=$('r-'+x);if(el)o[x]=el.checked});
+ const q=$('r-q');if(q)o.q=q.value;const to=document.querySelector('input[name=qto]:checked');if(to)o.qto=to.value;
+ o.topics=[...document.querySelectorAll('#rf [data-top][aria-pressed=true]')].map(b=>+b.dataset.top);o.prods=[...document.querySelectorAll('#rf input[name=prod]:checked')].map(b=>+b.value);return o}
+function ics(e){const s=new Date(startTs(e)),[h2,m2]=e.time.split('–')[1].split(':').map(Number),[y,mo,d]=e.date.split('-').map(Number),en=new Date(Date.UTC(y,mo-1,d,h2-5,m2));
+ const f=x=>x.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+ return 'data:text/calendar;charset=utf-8,'+encodeURIComponent(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Business Events//RU','BEGIN:VEVENT','UID:'+e.id+'@business-events','DTSTAMP:'+f(new Date()),'DTSTART:'+f(s),'DTEND:'+f(en),'SUMMARY:'+L(e.title),'LOCATION:'+L(e.place),'END:VEVENT','END:VCALENDAR'].join('\r\n'))}
+function regBox(e){
+ const k=t(),l=left(e),b=$('regBox'),v=S.form,st=est(e),hub=e.kind==='hub';
+ const head=(h,sub)=>`<h2 style="font-size:28px">${h}</h2><div class="bar" aria-hidden="true" style="margin:14px 0 8px"><i style="width:${Math.round((e.cap-l)/e.cap*100)}%"></i></div><p class="seats" style="margin:0 0 18px">${sub}</p>`;
+ if(st==='live'){b.innerHTML=`<h2 style="font-size:28px">${k.ST.live}</h2><p class="seats" style="margin:10px 0 18px">${k.liveP}</p><a class="btn" style="width:100%" href="#live-${e.id}">${k.ctaLive}</a>`;return}
+ if(st==='done'){const sv=S.survey[e.id];
+  if(sv){b.innerHTML=`<div class="ok" role="status">${okIc()}${k.svThanks}</div>${sv.yes?`<p class="seats">${k.svLead}</p>`:''}`;return}
+  b.innerHTML=`<h2 style="font-size:28px">${k.svH}</h2><form id="svF" novalidate><fieldset class="fs"><legend>${k.svRate}</legend><div class="rate">${[1,2,3,4,5].map(n=>`<label><input type="radio" name="rate" value="${n}"><span>${n}</span></label>`).join('')}</div></fieldset><span class="e" id="e-rate"></span>
+  <div class="f"><label for="sv-use">${k.svUse}</label><input id="sv-use"></div>
+  <fieldset class="fs"><legend>${k.svYes}</legend><label class="chk"><input type="radio" name="svy" value="1">${k.yes}</label><label class="chk"><input type="radio" name="svy" value="0" checked>${k.no}</label></fieldset>
+  <button class="btn" style="width:100%;margin-top:6px">${k.svBtn}</button></form>`;
+  $('svF').addEventListener('submit',x=>{x.preventDefault();const r=document.querySelector('input[name=rate]:checked');if(!r){$('e-rate').textContent=k.eRate;return}
+   const yes=document.querySelector('input[name=svy]:checked').value==='1';S.survey[e.id]={rate:+r.value,use:$('sv-use').value,yes};const mr=myReg(e.id);if(yes&&mr)S.adm.leads[mr.id]='Хочу консультацию в отзыве';regBox(e)});return}
+ if(st==='closed'&&!e.invite&&S.step==='form'){
+  b.innerHTML=head(k.waitH,k.regSold)+`<form id="wf" novalidate><p class="seats">${k.waitP}</p><div class="f"><label for="w-em">${k.em}</label><input id="w-em" type="email" autocomplete="email" value="${esc(v.em||'')}"><span class="e" id="e-wem"></span></div><button class="btn" style="width:100%">${k.waitBtn}</button></form>`;
+  $('wf').addEventListener('submit',x=>{x.preventDefault();const em=$('w-em').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$('e-wem').textContent=k.eEm;$('w-em').setAttribute('aria-invalid','true');return}
+   S.regs.push({ev:e.id,wait:true,em,id:'W'+(S.regs.length+1),name:'',co:'',bin:''});S.ticket={wait:true,em};S.step='done';regBox(e)});return}
+ const fld=([x,type,ac])=>`<div class="f"><label for="r-${x}">${x==='em'?k.corp:x==='bin'?k.binOpt:k[x]}</label><input id="r-${x}" type="${type}" autocomplete="${ac}" value="${esc(v[x]||'')}"${x==='bin'?` inputmode="numeric" maxlength="12" placeholder="${k.binPh}"`:''}${x==='ph'?' placeholder="+7 7__ ___ __ __"':''}${x==='em'?' placeholder="name@company.kz"':''}><span class="e" id="e-${x}"></span></div>`;
+ if(S.step==='form'){const inv=e.invite,tp=v.topics||[],pr=v.prods||[];
+  const extra=hub?`<fieldset class="fs"><legend>${k.hubH}</legend><div class="prods">${k.PRODS.map((p,i)=>`<label class="pc"><input type="checkbox" name="prod" value="${i}" ${pr.includes(i)?'checked':''}><span>${esc(p)}</span></label>`).join('')}</div><span class="e" id="e-prod"></span></fieldset>`
+   :inv?'':`<fieldset class="fs qb"><legend>${k.qH} <small>${k.qOpt}</small></legend><div class="tops">${k.TOP.map((x,i)=>`<button type="button" data-top="${i}" aria-pressed="${tp.includes(i)}">${esc(x)}</button>`).join('')}</div>
+   <div class="f" style="margin-top:12px"><label for="r-q">${k.qOwn}</label><textarea id="r-q" rows="3">${esc(v.q||'')}</textarea></div>
+   <div class="qto"><span>${k.qTo}</span><label class="chk"><input type="radio" name="qto" value="spk" ${v.qto!=='mgr'?'checked':''}>${k.toSpk}</label><label class="chk"><input type="radio" name="qto" value="mgr" ${v.qto==='mgr'?'checked':''}>${k.toMgr}</label></div></fieldset>`;
+  b.innerHTML=(inv?`<h2 style="font-size:28px">${k.invH}</h2><p class="seats" style="margin:10px 0 18px">${k.invP}</p>`:head(k.regH,l?k.regLeft(l,e.cap):k.regSold))+`<form id="rf" novalidate><div id="ferr"></div>
+  <div class="row2">${F.slice(0,2).map(fld).join('')}</div><div class="row2">${F.slice(2,4).map(fld).join('')}</div>${fld(F[4])}<p class="warn" id="w-em" ${PERS.test(v.em||'')?'':'hidden'}>${k.ePers}</p><div class="row2">${F.slice(5,7).map(fld).join('')}</div>${extra}
+  <label class="chk"><input type="checkbox" id="r-pd" ${v.pd?'checked':''}>${k.pd}</label><span class="e" id="e-pd"></span>
+  <label class="chk"><input type="checkbox" id="r-mk" ${v.mk?'checked':''}>${k.mk}</label>
+  <button class="btn" style="width:100%;margin-top:8px">${inv?k.invBtn:k.getCode}</button></form>`;
+  $('rf').addEventListener('submit',ev=>{ev.preventDefault();submit(e)});
+ } else if(S.step==='sms'){
+  b.innerHTML=head(k.regH,k.regLeft(l,e.cap))+`<form id="sf" novalidate><h3>${k.smsH}</h3><p class="seats" style="margin:8px 0 16px">${k.smsP(esc(v.ph))}</p>
+  <div class="f"><label for="r-code">${k.smsL}</label><input id="r-code" class="code" inputmode="numeric" maxlength="4" autocomplete="one-time-code" value="${esc(S.code)}"><span class="e" id="e-code"></span></div>
+  <button class="btn" style="width:100%">${k.confirm}</button><button type="button" class="link" id="bk">${k.edit}</button></form>`;
+  $('sf').addEventListener('submit',ev=>{ev.preventDefault();if($('r-code').value.trim()!=='1234'){$('e-code').textContent=k.eCode;$('r-code').setAttribute('aria-invalid','true');return}confirmReg(e)});
+  $('r-code').addEventListener('input',x=>{S.code=x.target.value;$('e-code').textContent='';x.target.removeAttribute('aria-invalid')});
+  $('bk').addEventListener('click',()=>{S.step='form';regBox(e)});
+ } else if(S.step==='cancel'){
+  b.innerHTML=`<h2 style="font-size:28px">${k.cancelH}</h2><p class="seats" style="margin:8px 0 16px">${esc(L(e.title))}</p><div class="f"><label for="c-r">${k.reasonL}</label><select id="c-r"><option value="">${k.choose}</option>${k.REASONS.map((r,i)=>`<option value="${i}">${esc(r)}</option>`).join('')}</select></div>
+  <button type="button" class="btn dk" id="cOk" style="width:100%">${k.cancelOk}</button><button type="button" class="btn ghost" id="cNo" style="width:100%;margin-top:10px">${k.keep}</button>`;
+  $('cNo').addEventListener('click',()=>{S.step='done';regBox(e)});
+  $('cOk').addEventListener('click',()=>{const r=myReg(e.id);if(r){r.cancel=true;r.reason=$('c-r').value===''?'':T.ru.REASONS[+$('c-r').value]}
+   const w=guests(e.id).find(g=>g.st==='wait'&&!g.mine);if(w&&!S.adm.promoted[e.id])S.adm.promoted[e.id]=w.id;S.cancelMsg=w?'w':'f';S.step='cancelled';regBox(e);list();stats();cal()});
+ } else if(S.step==='cancelled'){
+  b.innerHTML=`<div class="ok" role="status" style="color:var(--ink)">${k.cancelled}</div><p class="seats">${S.cancelMsg==='w'?k.cancelW:k.cancelF}</p><button type="button" class="btn" id="rr" style="width:100%;margin-top:14px">${k.reReg}</button>`;
+  $('rr').addEventListener('click',()=>{S.step='form';S.form={};regBox(e)});
+ } else {
+  const tk=S.ticket,on=e.format==='on',d=dd(e.date);
+  if(tk.wait){b.innerHTML=`<div class="ok" role="status">${okIc()}${k.doneW}</div><p class="seats">${k.msgW(esc(tk.em))}</p>`;return}
+  if(tk.inv){b.innerHTML=`<div class="ok" role="status">${okIc()}${k.invDone}</div><p class="seats">${k.invMsg(esc(tk.em))}</p>`;return}
+  const r=myReg(e.id)||{};
+  b.innerHTML=`<div class="ok" role="status">${okIc()}${k.doneH}</div>
+  <p class="seats" style="margin:4px 0 12px"><b>${d.day} ${d.mon} ${d.year}, ${esc(e.time)}</b><br>${esc(L(e.place))}</p>
+  <div class="acts3"><a class="btn sm ghost" href="${ics(e)}" download="${e.id}.ics">${k.addCal}</a>${on?'':`<a class="btn sm ghost" href="https://2gis.kz/search/${encodeURIComponent(L(e.place))}" target="_blank" rel="noopener">${k.route}</a>`}</div>
+  ${on?`<p class="seats">${k.msgOn(esc(tk.em))}</p>`:`<div class="ticket"><div id="qr" role="img" aria-label="${k.qrL} ${esc(tk.id)}"></div><b style="margin-top:12px">${k.ticket} ${esc(tk.id)}</b><span style="font-size:15px">${esc(tk.name)}, ${esc(tk.co)}</span></div><p class="seats" style="text-align:center">${k.entry}</p>`}
+  ${hub&&r.prods&&r.prods.length?`<div class="qbox"><b>${k.hubRoute}</b><ol>${r.prods.map((p,i)=>`<li>${k.stand(i+1)}: ${esc(k.PRODS[p])}</li>`).join('')}</ol><span>${k.hubNote2}</span></div>`:''}
+  ${!hub&&(r.q||(r.topics&&r.topics.length))?`<div class="qbox"><b>${k.yourQ}</b><p>${esc([...(r.topics||[]).map(i=>k.TOP[i]),r.q].filter(Boolean).join(', '))}</p><span>${r.qto==='mgr'?k.mgrNote:k.qNote}</span></div>`:''}
+  <h3 style="margin-top:14px">${k.nextH}</h3><div class="steps">
+  <div><b>${k.n0}</b><span>${k.n0t}</span></div><div><b>${k.n1}</b><span>${on?k.n1o:k.n1t}</span></div><div><b>${k.n2}</b><span>${k.n2t}</span></div>
+  ${on?'':`<div><b>${k.nIn}</b><span>${k.nInT}</span></div>`}<div><b>${k.nAf}</b><span>${k.nAfT}</span></div></div>
+  <button type="button" class="btn ghost" id="more" style="width:100%;margin-top:20px">${k.more}</button>
+  <button type="button" class="link" id="cnl" style="display:block;margin:10px auto 0">${k.cancel}</button>
+  <a class="link" style="display:block;text-align:center;margin-top:4px" href="#admin" data-adm-ev="${e.id}" data-adm-g="${esc(tk.id)}">${k.orgLink}</a>`;
+  if(!on)$('qr').innerHTML=qrSvg('EVT:'+e.id+':'+tk.id,190);
+  $('more').addEventListener('click',()=>{const f=S.form;S.form={co:f.co,bin:f.bin,em:'@'+((f.em||'').split('@')[1]||'')};S.step='form';S.code='';regBox(e);$('r-fn').focus()});
+  $('cnl').addEventListener('click',()=>{S.step='cancel';regBox(e)});
+ }
+}
+const okIc=()=>`<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="currentColor"/><path d="M9 15.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function submit(e){
+ const k=t(),v=readForm(),er={};S.form=v;const inv=e.invite,hub=e.kind==='hub';
+ F.forEach(([x])=>{if(x!=='bin'&&(!v[x]||!v[x].trim()))er[x]=k.eReq});
+ if(v.bin&&v.bin.trim()&&!/^\d{12}$/.test(v.bin.trim()))er.bin=k.eBin;
+ if(v.em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.em.trim()))er.em=k.eEm;
+ const dg=(v.ph||'').replace(/\D/g,'');if(v.ph&&!(dg.length===11&&/^[78]/.test(dg)))er.ph=k.ePh;
+ if(hub&&!(v.prods.length>=1&&v.prods.length<=3))er.prod=k.eHub;
+ if(!v.pd)er.pd=k.ePd;
+ document.querySelectorAll('#rf [aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));document.querySelectorAll('#rf .e').forEach(x=>x.textContent='');$('ferr').innerHTML='';
+ Object.entries(er).forEach(([x,m])=>{$('e-'+x).textContent=m;const f=$('r-'+x);if(f)f.setAttribute('aria-invalid','true')});
+ if(Object.keys(er).length){$('ferr').innerHTML=`<div class="alert" role="alert">${k.eAll}</div>`;const f=$('r-'+Object.keys(er)[0]);if(f)f.focus();return}
+ const mine=S.regs.filter(r=>r.ev===e.id&&!r.cancel&&!r.wait);
+ const ck=coKey(v);if(ck&&mine.filter(r=>coKey(r)===ck).length>=3){$('ferr').innerHTML=`<div class="alert" role="alert">${k.eLim2}</div>`;return}
+ if(mine.some(r=>r.ph===dg.slice(1))){$('ferr').innerHTML=`<div class="alert" role="alert">${k.eDup}</div>`;return}
+ if(mine.some(r=>(r.em||'').toLowerCase()===v.em.trim().toLowerCase())){$('ferr').innerHTML=`<div class="alert" role="alert">${k.eDupEm}</div>`;return}
+ S.form.ph='+7'+dg.slice(1);
+ if(inv){const id='№'+(1000+S.regs.length*7+Math.floor(Math.random()*900));S.regs.push(mkReg(e,id,{inv:true}));S.ticket={inv:true,em:v.em};S.step='done';regBox(e);return}
+ S.step='sms';S.code='';regBox(e);$('r-code').focus()}
+function mkReg(e,id,o){const v=S.form;return Object.assign({ev:e.id,bin:(v.bin||'').trim(),em:v.em.trim(),ph:v.ph.replace(/\D/g,'').slice(1),id,name:v.fn+' '+v.ln,co:v.co,pos:v.pos,q:(v.q||'').trim(),qto:v.qto||'spk',topics:v.topics||[],prods:v.prods||[],wait:false},o||{})}
+function confirmReg(e){const v=S.form,wait=left(e)===0,id='№'+(1000+S.regs.length*7+Math.floor(Math.random()*900));
+ const r=mkReg(e,id,{wait});S.regs.push(r);
+ if(!wait&&(r.q||r.topics.length))S.qs.push({id:'q'+(S.qs.length+1),ev:e.id,txt:[...r.topics.map(i=>T.ru.TOP[i]),r.q].filter(Boolean).join(': '),topics:r.topics,to:r.qto==='mgr'?'mgr':'spk',src:'reg',from:r.name,gid:id,votes:1,st:'new'});
+ if(!wait&&r.qto==='mgr'&&(r.q||r.topics.length))S.adm.leads[id]='Вопрос лично менеджеру';
+ S.ticket={id,name:v.fn+' '+v.ln,co:v.co,em:v.em,wait};S.step='done';regBox(e);list();stats();cal()}
+function eventView(e){const k=t(),d=dd(e.date),st=est(e);
+ $('evTags').innerHTML=`<span class="pill" style="background:#1F1F1F;color:#FFD43B">${esc(k.TY[e.type])}</span> <span class="pill" style="background:#fff;color:#1F1F1F">${k.ST[st]}</span>${e.invite?` <span class="pill" style="background:#fff;color:#1F1F1F">${k.inviteC}</span>`:''}`;
+ $('evTitle').textContent=L(e.title);
+ $('evChips').innerHTML=[`${d.day} ${d.mon} ${d.year}, ${e.time}`,e.city==='on'?k.F.on:k.C[e.city],k.F[e.format]].filter((x,i,a)=>a.indexOf(x)===i).map(x=>`<span>${esc(x)}</span>`).join('');
+ const ms=startTs(e)-Date.now();$('evTimer').innerHTML=(st==='open'||st==='closed')&&ms>0?`${k.until}: <b>${Math.floor(ms/864e5)} ${k.dU} ${Math.floor(ms%864e5/36e5)} ${k.hU}</b>`:'';
+ $('evCta').textContent=e.invite?k.invite:st==='closed'?k.wait:st==='live'?k.ctaLive:st==='done'?k.ctaDone:k.reg;
+ $('evStSw').innerHTML=`<span>${k.demoSt}:</span>${['open','closed','live','done'].map(s=>`<button type="button" data-est="${s}" aria-pressed="${st===s}">${k.ST[s]}</button>`).join('')}`;
+ $('evMat').hidden=st!=='done';$('evMat').innerHTML=`<h2>${k.matH}</h2><p class="mute" style="margin:10px 0 16px">${k.matP}</p><div class="mats">${[k.matRec,k.matPres,k.matPh,k.matAns].map((x,i)=>`<div class="card"><i aria-hidden="true">${['▶','▤','◩','✎'][i]}</i><b>${x}</b><span>${k.soon}</span></div>`).join('')}</div>`;
+ $('evAbout').textContent=L(e.desc)+k.aboutAdd;
+ $('evProg').innerHTML=e.prog.map(([tm,x])=>`<div><b>${esc(tm)}</b><span>${esc(L(x))}</span></div>`).join('');
+ $('evSpk').innerHTML=L(e.spk).map(s=>`<div><i aria-hidden="true"></i><span>${esc(s)}</span></div>`).join('');
+ $('evPlace').textContent=L(e.place);
+ regBox(e)}
+
+function cal(){const k=t(),c=S.cal;
+ $('calMode').innerHTML=[['month',k.month],['week',k.week]].map(([v,l])=>`<button type="button" data-cal="mode" data-v="${v}" aria-pressed="${c.mode===v}">${l}</button>`).join('');
+ const ws=addD(c.sel,-dow(c.sel)),we=addD(ws,6);
+ // mini
+ const first=ds(c.y,c.m,1),off=dow(first),dim=new Date(Date.UTC(c.y,c.m+1,0)).getUTCDate();
+ let cells='';for(let i=0;i<Math.ceil((off+dim)/7)*7;i++){const day=i-off+1;
+  if(day<1||day>dim){cells+='<span></span>';continue}
+  const s=ds(c.y,c.m,day),ev=EV.filter(e=>e.date===s),inw=c.mode==='week'&&s>=ws&&s<=we;
+  const cl=['md',ev.length?'has':'',s===c.sel?'sel':'',inw?'inwk':'',inw&&(s===ws||i%7===0||day===1)?'wkS':'',inw&&(s===we||i%7===6||day===dim)?'wkE':''].filter(Boolean).join(' ');
+  cells+=`<button type="button" class="${cl}" data-cal="day" data-v="${s}" aria-pressed="${s===c.sel}" aria-label="${day} ${k.M[c.m]}${ev.length?': '+esc(ev.map(e=>L(e.title)).join(', ')):''}"><span>${day}</span></button>`}
+ $('mini').innerHTML=`<div class="mini-h"><b>${k.MN[c.m]} ${c.y}</b><span><button type="button" class="rnd" data-cal="mprev" aria-label="${k.prev}">‹</button> <button type="button" class="rnd" data-cal="mnext" aria-label="${k.nextL}">›</button></span></div><div class="m7">${k.WD.map(w=>`<span class="w">${w}</span>`).join('')}${cells}</div>`;
+ $('legend').innerHTML=`<h3>${k.legend}</h3><div class="lg">${['off','on','hyb'].map(f=>`<div><i class="f-${f}"></i>${k.F[f]}</div>`).join('')}</div>`;
+ const ids=[...new Set(S.regs.map(r=>r.ev))];
+ $('mine').innerHTML=`<h3>${k.myRegs}</h3>`+(ids.length?`<ul class="mine">${ids.map(id=>{const e=EV.find(x=>x.id===id),rs=S.regs.filter(r=>r.ev===id),w=rs.every(r=>r.wait),d=dd(e.date);return `<li><i class="${w?'w':''}" aria-hidden="true">${w?'…':'✓'}</i><a href="#event-${id}">${esc(L(e.title))}</a><span>${d.day} ${d.mon}, ${w?k.waitS:k.regd}${rs.length>1?` (${rs.length})`:''}</span></li>`}).join('')}</ul>`:`<p class="mute">${k.noRegs}</p>`);
+ // main
+ const nx=EV.find(e=>left(e)>0)||EV[0];
+ let title;if(c.mode==='month')title=`${k.MN[c.m]} ${c.y}`;else{const a=dd(ws),b=dd(we);title=k.wk(a.day,b.day,a.mon,b.mon)+(S.lang==='en'?'':'')}
+ $('calHd').innerHTML=`<h3 aria-live="polite">${esc(title)}</h3><div class="r"><button type="button" class="rnd2" data-cal="prev" aria-label="${k.prev}">‹</button><button type="button" class="rnd2" data-cal="next" aria-label="${k.nextL}">›</button><button type="button" class="btn sm ghost" data-cal="go" data-v="${nx.date}">${k.nearest}</button></div>`;
+ if(c.mode==='month'){
+  let h=k.WD.map(w=>`<div class="w">${w}</div>`).join('');
+  for(let i=0;i<Math.ceil((off+dim)/7)*7;i++){const day=i-off+1;
+   if(day<1||day>dim){h+=`<div class="mc out"></div>`;continue}
+   const s=ds(c.y,c.m,day),ev=EV.filter(e=>e.date===s);
+   h+=`<div class="mc${i%7>4?' we':''}${s===c.sel?' sel':''}"><button type="button" class="mc-n" data-cal="day" data-v="${s}" aria-label="${day} ${k.M[c.m]}">${day}</button>${ev.map(e=>`<a class="chip f-${e.format}" href="#event-${e.id}">${esc(e.time.split('–')[0])}<span>${esc(L(e.title))}</span></a>`).join('')}</div>`}
+  $('calBody').innerHTML=`<div class="mgw">${h}</div>`;
+ } else {
+  const H0=9,H1=20,RH=52,days=[0,1,2,3,4,5,6].map(i=>addD(ws,i));
+  let h=`<div class="wc0">GMT+5</div>`+days.map((s,i)=>`<button type="button" class="wd${s===c.sel?' sel':''}" data-cal="day" data-v="${s}"><b>${pad(pd(s).getUTCDate())}</b><span>${k.WD[i]}</span></button>`).join('');
+  h+=`<div class="tcol" style="height:${(H1-H0)*RH}px">${Array.from({length:H1-H0},(_,i)=>i?`<span style="top:${i*RH}px">${H0+i}:00</span>`:'').join('')}</div>`;
+  let any=false;
+  h+=days.map((s,i)=>{const ev=EV.filter(e=>e.date===s);if(ev.length)any=true;
+   return `<div class="dcol${i>4?' we':''}" style="height:${(H1-H0)*RH}px">${ev.map(e=>{const[a,b]=e.time.split('–').map(hm),l=left(e);
+    return `<a class="blk f-${e.format}" href="#event-${e.id}" style="top:${(a-H0)*RH+3}px;height:${Math.max(64,(b-a)*RH-6)}px"><b>${esc(L(e.title))}</b><span>${esc(e.time)}</span><em>${l?k.leftS(l):k.soldS}</em></a>`}).join('')}</div>`}).join('');
+  const after=EV.find(e=>e.date>we)||nx;
+  $('calBody').innerHTML=`<div class="wkx"><div class="wk">${h}</div>${any?'':`<div class="wk-empty"><div class="card"><b>${k.noWeek}</b><button type="button" class="btn sm" data-cal="go" data-v="${after.date}">${k.nearest}</button></div></div>`}</div>`;
+ }
+}
+
+function qrSvg(txt,px){const N=25;let h=2166136261;for(const c of txt){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}let q=(h>>>0)||1;
+ const rnd=()=>{q^=q<<13;q>>>=0;q^=q>>>17;q^=q<<5;q>>>=0;return q/4294967296};
+ const m=[];for(let y=0;y<N;y++){m[y]=[];for(let x=0;x<N;x++)m[y][x]=rnd()<.47}
+ const fin=(ox,oy)=>{for(let y=-1;y<8;y++)for(let x=-1;x<8;x++){const X=ox+x,Y=oy+y;if(X<0||Y<0||X>=N||Y>=N)continue;m[Y][X]=x>=0&&x<7&&y>=0&&y<7&&(x===0||x===6||y===0||y===6||(x>=2&&x<=4&&y>=2&&y<=4))}};
+ fin(0,0);fin(N-7,0);fin(0,N-7);for(let i=8;i<N-8;i++){m[6][i]=i%2===0;m[i][6]=i%2===0}
+ const A=N-9;for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++)m[A+y][A+x]=Math.max(Math.abs(x),Math.abs(y))!==1;
+ let r='';for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(m[y][x])r+=`M${x} ${y}h1v1h-1z`;
+ return `<svg viewBox="-2 -2 ${N+4} ${N+4}" width="${px}" height="${px}" shape-rendering="crispEdges" aria-hidden="true"><rect x="-2" y="-2" width="${N+4}" height="${N+4}" fill="#fff"/><path d="${r}" fill="#1F1F1F"/></svg>`}
+const DN=['Ерлан Сапаров','Динара Ахметова','Максим Ким','Асель Жумабаева','Тимур Беков','Ольга Ли','Нурлан Каримов','Жанна Сейтова','Руслан Абенов','Сауле Тулегенова','Данияр Омаров','Айгуль Касымова'];
+const DP=['Финансовый директор','IT-директор','Генеральный директор','Руководитель закупок','Директор по развитию','Главный инженер','Руководитель ИБ'];
+const DC=[['ТОО «Альфа Логистик»','080540012345'],['АО «КазСтройИнвест»','990140004321'],['ТОО «Retail Pro»','150840011122'],['ТОО «Агро Север»','120340007788'],['АО «Финтех Капитал»','170640003344'],['ТОО «Медиа Плюс»','110240005566']];
+const STL={reg:'Зарегистрирован',conf:'Телефон подтверждён',came:'Пришёл',wait:'Лист ожидания',cancel:'Отменил',inv:'Ждёт приглашения'};
+const hsh=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%997;return h};
+function demoGuests(e){const h=hsh(e.id),n=e.id==='breakfast'?6:9,o=[];
+ for(let i=0;i<n;i++){const c=DC[(i*2+h)%DC.length];o.push({id:'№'+(2000+(h*7)%700+i*13),name:DN[(i*5+h)%DN.length],pos:DP[(i*3+h)%DP.length],co:c[0],bin:c[1],topics:[(i+h)%6],prods:[(i+h)%8,(i*3+h+1)%8],st:e.id==='forum'&&i>6?'wait':(i%4===3?'reg':'conf'),em:'guest'+(i+1)+'@'+['alfa','ksi','retail','agro','fincap','media'][(i*2+h)%6]+'.kz',autoLead:i%5===1?'Вопрос лично менеджеру':''})}return o}
+function guests(evId){const e=EV.find(x=>x.id===evId);
+ const mine=S.regs.filter(r=>r.ev===evId).map(r=>({id:r.id,name:r.name||r.em,pos:r.pos||'',co:r.co||'',bin:r.bin||'',topics:r.topics||[],prods:r.prods||[],q:r.q,st:r.cancel?'cancel':r.inv?'inv':r.wait?'wait':'conf',reason:r.reason,em:r.em||'',mine:true}));
+ return [...mine,...demoGuests(e)].map(g=>{const pr=S.adm.promoted[evId]===g.id,st=pr?'conf':g.st,l=S.adm.leads[g.id];
+  return Object.assign(g,{st:S.adm.came[g.id]&&(st==='conf'||st==='reg')?'came':st,promo:pr,lead:l===undefined?(g.autoLead||''):l})})}
+function seedQs(){if(S.qsSeeded)return;S.qsSeeded=true;
+ EV.forEach(e=>{const G=demoGuests(e),h=hsh(e.id);
+  if(e.kind!=='hub')[[0,'Сколько стоит внедрение для компании на 200 сотрудников?',5],[3,'Где физически хранятся данные, в Казахстане?',4],[4,'Можно ли интегрировать с нашей 1С?',2]].forEach(([tp,tx,v],i)=>S.qs.push({id:'s'+e.id+i,ev:e.id,txt:T.ru.TOP[tp]+': '+tx,topics:[tp],to:i===2?'mgr':'spk',src:'reg',from:G[i].name,gid:G[i].id,votes:v,st:'new'}));
+  [['spk','Какие сроки внедрения были у последнего клиента?',7,'new'],['org','Будут ли презентации после мероприятия?',0,'auto'],['prod','Хотим тестовый период для трёх филиалов, к кому обратиться?',0,'new'],['spk','Как вы защищаете данные при переносе?',3,'new']].forEach(([to,tx,v,st],i)=>S.qs.push({id:'h'+e.id+i,ev:e.id,txt:tx,to,src:'hall',from:i===3?null:G[(i+4)%G.length].name,gid:G[(i+4)%G.length].id,votes:v,st}))})}
+
+function liveView(e){const k=t(),r=myReg(e.id),me=r&&!r.wait&&!r.inv?r:null,Q=S.qs.filter(q=>q.ev===e.id),tab=S.lvTab||'ask';
+ const pi=Math.min(1,e.prog.length-1);
+ const mineQ=Q.filter(q=>q.mine);
+ const hall=Q.filter(q=>q.src==='hall'&&q.to==='spk'&&q.st!=='hidden').sort((a,b)=>(b.votes+(S.likes[b.id]?1:0))-(a.votes+(S.likes[a.id]?1:0)));
+ $('phone').innerHTML=`<a class="back" href="#event-${e.id}" style="background:var(--soft);color:var(--ink)">${k.lvBack}</a>
+ <p class="kicker" style="margin-top:14px">${k.ST.live}</p><h2 style="font-size:28px;margin-bottom:14px">${esc(L(e.title))}</h2>
+ <div class="now"><div><small>${k.lvNow}</small><b>${esc(e.prog[pi][0])} ${esc(L(e.prog[pi][1]))}</b></div>${e.prog[pi+1]?`<div><small>${k.lvNext}</small><span>${esc(e.prog[pi+1][0])} ${esc(L(e.prog[pi+1][1]))}</span></div>`:''}</div>
+ <p class="mute" style="margin:12px 0">${me?esc(k.lvAs(me.name)):k.lvGuest}</p>
+ <div class="seg lvtabs" role="tablist"><button type="button" role="tab" data-lv="ask" aria-selected="${tab==='ask'}" aria-pressed="${tab==='ask'}">${k.lvAsk}</button><button type="button" role="tab" data-lv="hall" aria-selected="${tab==='hall'}" aria-pressed="${tab==='hall'}">${k.lvHall} (${hall.length})</button></div>
+ ${tab==='ask'?`<form id="lvF" novalidate style="margin-top:16px"><fieldset class="fs"><legend>${k.lvTo}</legend>${[['spk',k.lvSpk],['org',k.lvOrg],['prod',k.lvProd]].map(([v,l],i)=>`<label class="chk"><input type="radio" name="lvto" value="${v}" ${(S.lvTo||'spk')===v?'checked':''}>${l}</label>`).join('')}</fieldset>
+ ${S.lvTo==='prod'?`<p class="warn">${k.lvProdN}</p>`:''}
+ <div class="f"><label for="lv-t">${k.lvTxt}</label><textarea id="lv-t" rows="3"></textarea><span class="e" id="e-lv"></span></div>
+ <label class="chk"><input type="checkbox" id="lv-a" ${S.lvTo==='prod'?'disabled':''}>${k.lvAnon}</label>
+ <button class="btn" style="width:100%;margin-top:6px">${k.lvSend}</button></form>
+ ${mineQ.length?`<h3 style="margin-top:22px">${k.lvMine}</h3><div class="qs">${mineQ.map(q=>`<div class="qi"><p>${esc(q.txt)}</p><span class="st ${q.st==='auto'||q.st==='done'?'came':q.st==='lead'?'conf':'reg'}">${k.QST[q.st]}</span>${q.st==='auto'?`<p class="auto"><b>${k.lvAuto}:</b> ${k.AUTO}</p>`:''}</div>`).join('')}</div>`:''}`
+ :`<div class="qs" style="margin-top:16px">${hall.length?hall.map(q=>`<div class="qi"><p>${esc(q.txt)}</p><div class="qm"><span class="st ${q.st==='screen'?'conf':q.st==='done'?'came':'reg'}">${k.QST[q.st]}</span><button type="button" class="like" data-like="${q.id}" aria-pressed="${!!S.likes[q.id]}" aria-label="${k.lvLike}">▲ ${q.votes+(S.likes[q.id]?1:0)}</button></div></div>`).join(''):`<p class="mute">${k.lvEmpty}</p>`}</div>`}`;
+ const f=$('lvF');if(f){f.addEventListener('change',x=>{if(x.target.name==='lvto'){S.lvTo=x.target.value;liveView(e)}});
+  f.addEventListener('submit',x=>{x.preventDefault();const tx=$('lv-t').value.trim();if(!tx){$('e-lv').textContent=k.eTxt;return}
+   const to=S.lvTo||'spk',anon=to!=='prod'&&$('lv-a').checked,auto=to==='org'&&/wi-?fi|вай|пароль|құпия|презентац|parking|парков|тұрақ|slides|password/i.test(tx);
+   S.qs.push({id:'m'+(S.qs.length+1),ev:e.id,txt:tx,to,src:'hall',from:anon?null:(me?me.name:null),gid:me?me.id:null,votes:0,st:auto?'auto':'new',mine:true});liveView(e)})}}
+
+function admin(){const a=S.adm,e=EV.find(x=>x.id===a.ev)||EV[0],G=guests(e.id),dm=dd(e.date),hub=e.kind==='hub';
+ $('admEv').innerHTML=EV.map(x=>{const d=dd(x.date);return `<option value="${x.id}" ${x.id===e.id?'selected':''}>${d.day} ${d.mon}: ${esc(L(x.title))}</option>`}).join('');
+ const cnt=f=>G.filter(f).length,act2=g=>['reg','conf','came'].includes(g.st);
+ $('admStats').innerHTML=[[cnt(act2),'зарегистрированы'],[cnt(g=>g.st==='came'),'пришли'],[cnt(g=>g.st==='wait'),'в листе ожидания'],[cnt(g=>g.st==='cancel'),'отменили'],[cnt(g=>g.lead),'лидов для sales']].map(([n,l])=>`<div class="card"><b>${n}</b><span>${l}</span></div>`).join('');
+ if(!G.some(g=>g.id===a.sel))a.sel=G[0]&&G[0].id;
+ const intr=g=>hub?g.prods.map(i=>T.ru.PRODS[i]).join(', '):g.topics.map(i=>T.ru.TOP[i]).join(', ');
+ $('admTbl').innerHTML=`<thead><tr><th>Гость</th><th>Компания</th><th>${hub?'Продукты':'Темы вопросов'}</th><th>Статус</th><th>Действия</th></tr></thead><tbody>${G.map(g=>`<tr class="${g.id===a.sel?'on':''}" data-adm="sel" data-g="${esc(g.id)}"><td><b>${esc(g.name)}</b>${g.mine?'<span class="tag">вы</span>':''}<small>${esc(g.pos)}${g.pos?', ':''}${esc(g.id)}</small></td><td>${esc(g.co)}<small>${g.bin?'БИН '+esc(g.bin):esc((g.em.split('@')[1])||'')}</small></td><td>${esc(intr(g))}${g.lead?`<small>лид: ${esc(g.lead)}</small>`:''}</td><td><span class="st ${g.st}">${STL[g.st]}</span>${g.promo?'<small>из листа ожидания</small>':''}</td><td><div class="acts2"><button type="button" data-adm="came" data-g="${esc(g.id)}" aria-pressed="${g.st==='came'}" ${['wait','cancel','inv'].includes(g.st)?'disabled':''}>Пришёл</button><button type="button" data-adm="lead" data-g="${esc(g.id)}" aria-pressed="${!!g.lead}">В лиды</button></div></td></tr>`).join('')}</tbody>`;
+ if(hub){$('admHub').hidden=false;const c={};G.filter(act2).forEach(g=>g.prods.forEach(p=>c[p]=(c[p]||0)+1));
+  $('admHub').innerHTML=`<h3>Кто придёт к стендам</h3><p class="mute" style="margin-bottom:8px">Продакт-менеджеры заранее видят, сколько людей и с какими интересами придёт</p>${Object.entries(c).sort((x,y)=>y[1]-x[1]).map(([p,n])=>`<div class="co-r"><b>${esc(T.ru.PRODS[p])}</b><span>${n} гост.</span></div>`).join('')}`}else $('admHub').hidden=true;
+ const byB={};G.forEach(g=>{const key=g.bin||g.co;(byB[key]=byB[key]||{co:g.co,n:0,c:0,l:0,bin:g.bin});if(act2(g))byB[key].n++;if(g.st==='came')byB[key].c++;if(g.lead)byB[key].l++});
+ $('admCos').innerHTML=Object.values(byB).filter(x=>x.n).map(x=>`<div class="co-r"><b>${esc(x.co)}</b><span>${x.bin?'БИН '+esc(x.bin):'по домену почты'}</span><span>${x.n} гост.${x.n>=3?' (лимит)':''}</span><span>пришли: ${x.c}</span><span>лидов: ${x.l}</span></div>`).join('');
+ adminQs(e);
+ const g=G.find(x=>x.id===a.sel);if(!g){$('admSide').innerHTML='<p class="mute">Нет гостей</p>';return}
+ const on=e.format==='on',f=s=>{const x=dd(s);return `${x.day} ${x.mon}`};
+ const steps=g.st==='cancel'?[[1,'Письмо: участие отменено','сразу'],S.adm.promoted[e.id]?[1,'Место передано первому из листа ожидания','автоматически']:[1,'Место снова открыто для регистрации','автоматически']]:g.st==='wait'?[[1,'Письмо: вы в листе ожидания','сразу'],[0,'Письмо, если освободится место','со ссылкой на подтверждение']]:g.st==='inv'?[[1,'Письмо: запрос получен','сразу'],[0,'Приглашение после проверки','менеджер']]
+  :[[1,'Заявка принята: детали и ссылка на отмену','сразу, email'],[0,on?'Напоминание и ссылка на трансляцию':'Напоминание: адрес, схема проезда, программа',f(addD(e.date,-1))+', email, кнопки «Да, приду» и «Не смогу»'],[0,'SMS-напоминание',f(e.date)+', за 2 часа'],[0,g.st==='came'?'«Спасибо, что были с нами», материалы, опрос':'Письмо после: «Спасибо» пришедшим, «Жаль, что не получилось» остальным',f(addD(e.date,1))+', email']];
+ $('admSide').innerHTML=`<h2>${esc(g.name)}</h2><p class="sub">${esc(g.pos)}${g.pos?', ':''}${esc(g.co)}</p>
+ ${['conf','reg','came'].includes(g.st)&&!on?`<div class="tk"><div>${qrSvg('EVT:'+e.id+':'+g.id,84)}</div><div><b>Билет ${esc(g.id)}</b><br><span class="st ${g.st}" style="margin-top:6px">${STL[g.st]}</span></div></div>`:`<p><span class="st ${g.st}">${STL[g.st]}</span>${g.reason?` Причина: ${esc(g.reason)}`:''}</p>`}
+ <h3>Что уходит в Creatio</h3><div class="crm">
+ <div class="y"><b>Контакт</b><span>${esc(g.name)}${g.pos?', '+esc(g.pos):''}, ${esc(g.em)}. Ищем по email и телефону: есть, обновляем, нет, создаём</span></div>
+ <div class="y"><b>Компания</b><span>${esc(g.co)}, ${g.bin?'найдена по БИН '+esc(g.bin):'по домену почты'}, контакт привязан к ней</span></div>
+ <div class="y"><b>Участник мероприятия</b><span>${esc(L(e.title))}, ${dm.day} ${dm.mon}. Статус: ${STL[g.st]}${g.reason?', причина: '+esc(g.reason):''}. Источник: UTM</span></div>
+ ${hub?`<div class="y"><b>Интересы</b><span>${esc(intr(g))||'нет'}</span></div>`:`<div class="${g.topics.length||g.q?'y':''}"><b>Вопросы из регистрации</b><span>${esc(intr(g))||'нет'}${g.q?': '+esc(g.q):''}</span></div>`}
+ <div class="${g.lead?'y':''}"><b>Лид</b><span>${g.lead?'Создан. Причина: '+esc(g.lead)+'. Уходит в sales':'Не создан. Лид появляется из вопроса менеджеру, вопроса про продукт в зале или ответа «хочу консультацию»'}</span></div>
+ </div><h3>Письма и SMS</h3><ul class="tl">${steps.map(([d,t1,t2])=>`<li class="${d?'done':''}"><i></i><div>${t1}<span>${d?'отправлено, ':'запланировано, '}${t2}</span></div></li>`).join('')}</ul>`}
+const FOL=[['new','Новые'],['reg','Из регистрации'],['spk','Спикеру'],['org','Организаторам'],['prod','Про продукт'],['closed','Закрытые']];
+function adminQs(e){const a=S.adm,Q=S.qs.filter(q=>q.ev===e.id),fo=a.folder||'new',closed=q=>['done','auto','hidden','lead'].includes(q.st);
+ const inFo=(q,f)=>f==='new'?q.st==='new'||q.st==='screen':f==='reg'?q.src==='reg'&&!closed(q):f==='closed'?closed(q):(f==='spk'?q.to==='spk':f==='prod'?(q.to==='prod'||q.to==='mgr'):q.to===f)&&!closed(q),inF=q=>inFo(q,fo);
+ const L2=Q.filter(inF).sort((x,y)=>y.votes-x.votes),scr=Q.find(q=>q.st==='screen');
+ const tops={};Q.filter(q=>q.src==='reg').forEach(q=>(q.topics||[]).forEach(i=>tops[i]=(tops[i]||0)+q.votes));
+ const TO={spk:'спикеру',org:'организаторам',prod:'про продукт',mgr:'лично менеджеру'};
+ $('admQ').innerHTML=`<div class="qh"><div><h3>Вопросы: регистрация и зал</h3><p class="mute">Гости задают вопросы при регистрации и с телефона в зале по QR на экране</p></div><a class="btn sm ghost" href="#live-${e.id}">Экран гостя</a></div>
+ <div class="qc">${[['Новые',Q.filter(q=>q.st==='new').length],['Отвечено',Q.filter(q=>q.st==='done').length],['Автоответ',Q.filter(q=>q.st==='auto').length],['Лидов передано',Q.filter(q=>q.st==='lead').length]].map(([l,n])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
+ ${Object.keys(tops).length?`<div class="sum"><b>Сводка тем из регистрации:</b> ${Object.entries(tops).sort((x,y)=>y[1]-x[1]).map(([i,n])=>`${esc(T.ru.TOP[i])} (${n})`).join(', ')}<br>${a.sumSent&&a.sumSent[e.id]?'<span class="okm">Сводка отправлена спикерам</span>':'<button type="button" class="link" data-q="sum">Отправить сводку спикерам</button>'}</div>`:''}
+ ${scr?`<div class="scr"><small>На экране в зале</small><b>${esc(scr.txt)}</b></div>`:''}
+ <div class="seg qf" role="group" aria-label="Папки">${FOL.map(([v,l])=>`<button type="button" data-q="fold" data-v="${v}" aria-pressed="${fo===v}">${l} (${Q.filter(q=>inFo(q,v)).length})</button>`).join('')}</div>
+ <div class="qs">${L2.length?L2.map(q=>`<div class="qi"><p>${esc(q.txt)}</p><div class="qm"><span class="st ${q.st==='new'?'reg':q.st==='screen'||q.st==='lead'?'conf':'came'}">${T.ru.QST[q.st]}</span><small>${q.from?esc(q.from):'Аноним'}, ${TO[q.to]}, ${q.src==='reg'?'из регистрации':'из зала'}, ▲ ${q.votes+(S.likes[q.id]?1:0)}</small></div>
+ ${q.st==='auto'?`<p class="auto">Автоответ: ${T.ru.AUTO}</p>`:''}<div class="acts2">${q.to==='spk'&&!closed(q)?`<button type="button" data-q="screen" data-v="${q.id}" aria-pressed="${q.st==='screen'}">На экран</button>`:''}${!closed(q)?`<button type="button" data-q="done" data-v="${q.id}">Отвечено</button>`:''}${(q.to==='prod'||q.to==='mgr')&&q.st!=='lead'?`<button type="button" data-q="lead" data-v="${q.id}">Менеджеру, в лиды</button>`:''}${!closed(q)?`<button type="button" data-q="hide" data-v="${q.id}">Скрыть</button>`:''}</div></div>`).join(''):'<p class="mute">В этой папке пусто</p>'}</div>`;
+ a.folder=fo}
+
+let lastEv=null;
+function route(keep){const h=location.hash,adm=h==='#admin',lv=EV.find(e=>h==='#live-'+e.id),e=adm||lv?null:cur();
+ $('home').hidden=!!e||adm||!!lv;$('eventView').hidden=!e;$('adminView').hidden=!adm;$('liveView').hidden=!lv;
+ if(adm){admin();if(!keep)scrollTo(0,0);return}
+ if(lv){liveView(lv);if(!keep)scrollTo(0,0);return}
+ if(e){if(lastEv!==e.id){if(lastEv!==null){S.step='form';S.code='';S.ticket=null}lastEv=e.id}eventView(e);if(!keep)scrollTo(0,0)}
+ else{lastEv=null;if(!keep){const g=location.hash&&document.getElementById(location.hash.slice(1));if(g)g.scrollIntoView();else scrollTo(0,0)}}}
+function render(keep){statics();stats();filters();list();cal();arch();route(keep)}
+function start(d){if(d&&d.S)S=Object.assign(S,d.S);
+ const def={cal:{mode:'month',y:2027,m:0,sel:'2027-01-28'},adm:{ev:'cyber',sel:null,came:{},leads:{},promoted:{},folder:'new',sumSent:{}},est:{},match:{role:'',topic:'',city:''},qs:[],survey:{},likes:{}};
+ for(const x in def)if(!S[x])S[x]=def[x];for(const x of ['promoted','sumSent','came','leads'])if(!S.adm[x])S.adm[x]={};
+ seedQs();if(d&&d.ev)lastEv=d.ev;render()}
+
+document.addEventListener('click',x=>{const g=x.target.closest('[data-cal]');if(g){const c=S.cal,a=g.dataset.cal,v=g.dataset.v;
+ if(a==='mode'){c.mode=v;setYM(c.sel)}else if(a==='day'){c.sel=v;setYM(v)}else if(a==='go'){c.sel=v;setYM(v)}
+ else if(a==='mprev'||a==='mnext'){c.m+=a==='mnext'?1:-1;if(c.m<0){c.m=11;c.y--}if(c.m>11){c.m=0;c.y++}}
+ else if(a==='prev'||a==='next'){const d=a==='next'?1:-1;if(c.mode==='week'){c.sel=addD(c.sel,7*d);setYM(c.sel)}else{c.m+=d;if(c.m<0){c.m=11;c.y--}if(c.m>11){c.m=0;c.y++}c.sel=ds(c.y,c.m,1)}}
+ cal();return}
+ const es=x.target.closest('[data-est]');if(es){const e=cur();S.est[e.id]=es.dataset.est;S.step='form';eventView(e);list();return}
+ const tp=x.target.closest('[data-top]');if(tp){tp.setAttribute('aria-pressed',tp.getAttribute('aria-pressed')!=='true');S.form=readForm();return}
+ const lt=x.target.closest('[data-lv]');if(lt){S.lvTab=lt.dataset.lv;route(true);return}
+ const lk=x.target.closest('[data-like]');if(lk){S.likes[lk.dataset.like]=!S.likes[lk.dataset.like];route(true);return}
+ const q=x.target.closest('[data-q]');if(q){const a=q.dataset.q,v=q.dataset.v,Q=S.qs.find(y=>y.id===v);
+  if(a==='fold')S.adm.folder=v;else if(a==='sum'){S.adm.sumSent[S.adm.ev]=true}
+  else if(Q){if(a==='screen'){S.qs.forEach(y=>{if(y.ev===Q.ev&&y.st==='screen'&&y!==Q)y.st='new'});Q.st=Q.st==='screen'?'new':'screen'}else if(a==='done')Q.st='done';else if(a==='hide')Q.st='hidden';else if(a==='lead'){Q.st='lead';if(Q.gid)S.adm.leads[Q.gid]=Q.src==='reg'?'Вопрос лично менеджеру':'Вопрос про продукт из зала'}}
+  admin();return}
+ const b=x.target.closest('.seg button');if(!b||!['fFormat','fType'].includes(b.parentElement.id))return;S[b.parentElement.id]=b.dataset.v;filters();list()});
+document.addEventListener('change',x=>{const id=x.target.id;if(id==='mRole'||id==='mTopic'||id==='mCity'){S.match[{mRole:'role',mTopic:'topic',mCity:'city'}[id]]=x.target.value;filters();list();$(id).focus()}
+ if(x.target.name==='prod'){const c=document.querySelectorAll('#rf input[name=prod]:checked');document.querySelectorAll('#rf input[name=prod]').forEach(i=>{if(!i.checked)i.disabled=c.length>=3})}
+ if(x.target.closest('#rf'))S.form=readForm()});
+document.addEventListener('click',x=>{if(x.target.id==='mReset'){S.match={role:'',topic:'',city:''};filters();list()}});
+document.addEventListener('submit',x=>{if(x.target.id!=='subF')return;x.preventDefault();const em=$('subEm').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$('subEm').setAttribute('aria-invalid','true');$('subEm').focus();return}S.sub={em,tp:$('subTp').value};subBox()});
+document.addEventListener('input',x=>{if(x.target.id==='r-em'){const w=$('w-em');if(w)w.hidden=!PERS.test(x.target.value)}if(x.target.closest('#rf'))S.form=readForm()});
+$('fCity').addEventListener('change',x=>{S.fCity=x.target.value;list()});
+$('onlyRec').addEventListener('change',x=>{S.onlyRec=x.target.checked;arch()});
+$('langs').addEventListener('click',x=>{const b=x.target.closest('button');if(!b)return;if($('rf'))S.form=readForm();S.lang=b.dataset.l;render(true)});
+$('evCta').addEventListener('click',()=>{const e=cur(),st=est(e);if(st==='live'){location.hash='#live-'+e.id;return}const tg=st==='done'?$('evMat'):$('register');tg.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});const f=$('r-fn')||$('r-code')||$('w-em');if(f&&st!=='done')setTimeout(()=>f.focus({preventScroll:true}),400)});
+$('admEv').addEventListener('change',x=>{S.adm.ev=x.target.value;S.adm.sel=null;$('admMsg').textContent='';admin()});
+$('admScanF').addEventListener('submit',x=>{x.preventDefault();const v=$('admScan').value.replace(/[^\d]/g,''),G=guests(S.adm.ev),g=G.find(y=>y.id.replace(/[^\d]/g,'')===v&&v);
+ if(!g){$('admMsg').textContent='Билет не найден на этом мероприятии';$('admMsg').style.color='var(--err)';return}
+ if(!['conf','reg','came'].includes(g.st)){$('admMsg').textContent=g.name+': '+STL[g.st].toLowerCase()+', билета нет';$('admMsg').style.color='var(--err)';return}
+ S.adm.came[g.id]=true;S.adm.sel=g.id;admin();$('admMsg').textContent='Отмечен: '+g.name+'. Статус «Пришёл», можно выдавать бейдж';$('admMsg').style.color='var(--ok)';$('admScan').value=''});
+document.addEventListener('click',x=>{const l=x.target.closest('[data-adm-ev]');if(l){S.adm.ev=l.dataset.admEv;S.adm.sel=l.dataset.admG;return}
+ const b=x.target.closest('[data-adm]');if(!b)return;const id=b.dataset.g,a=b.dataset.adm;
+ if(a==='came'){S.adm.came[id]=!S.adm.came[id];S.adm.sel=id}else if(a==='lead'){const g=guests(S.adm.ev).find(y=>y.id===id);S.adm.leads[id]=g&&g.lead?'':'Вручную';S.adm.sel=id}else S.adm.sel=id;admin()});
+addEventListener('hashchange',()=>route());
+window.claude?.hot?.snapshot?.(()=>{if($('rf'))S.form=readForm();return {S,ev:lastEv}});
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+
+}
+</script>
+</body>
+</html>
